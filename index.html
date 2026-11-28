@@ -1,0 +1,856 @@
+<!doctype html>
+<html lang="zh-CN"> 
+    <head> 
+        <meta charset="UTF-8"> 
+        <meta name="viewport" content="width=device-width,initial-scale=1.0"> 
+        <title>语言逻辑风格测试</title> 
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> 
+        <style>
+/* ---------- 原有样式不变，仅新增 .loading-spinner ---------- */
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#120414;color:#fff;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh}
+.page{display:none;padding:24px 20px;min-height:100vh}
+.page.active{display:block}
+.tip-bar{background:rgba(255,20,147,.15);border:1px solid rgba(255,20,147,.4);color:#ff9ecb;font-size:12px;padding:10px 12px;border-radius:8px;margin-bottom:24px;line-height:1.5}
+.tip-bar.hide{display:none}
+.logo{font-size:26px;font-weight:bold;text-align:center;margin:40px 0 8px;color:#ff69b4}
+.subtitle{text-align:center;font-size:13px;color:#888;margin-bottom:48px;letter-spacing:2px}
+.home-btn{width:100%;padding:20px;margin-bottom:16px;border-radius:16px;border:none;font-size:17px;font-weight:bold;cursor:pointer;display:flex;align-items:center;justify-content:space-between;transition:transform .15s}
+.home-btn:active{transform:scale(.97)}
+.btn-main{background:linear-gradient(135deg,#ff1493,#ff69b4);color:#fff}
+.btn-detail{background:#2a1f3d;color:#fff;border:1px solid #ff1493}
+.btn-history{background:#1e1e1e;color:#ddd;border:1px solid #444}
+.lock-tag{font-size:12px;background:rgba(255,20,147,.3);padding:4px 10px;border-radius:12px;font-weight:normal}
+.home-footer{text-align:center;font-size:12px;color:#555;margin-top:40px}
+.quiz-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.quiz-back{background:transparent;border:none;color:#888;font-size:14px;cursor:pointer;padding:6px 0}
+.quiz-back:active{color:#ff69b4}
+.quiz-counter{font-size:13px;color:#888;letter-spacing:1px}
+#progressFill{height:4px;background:#ff1493;width:0%;transition:width .3s;margin-bottom:24px;border-radius:2px}
+.question-title{font-size:19px;margin-bottom:24px;line-height:1.5}
+.option-card{border:1px solid #ff1493;padding:16px;border-radius:12px;margin-bottom:12px;cursor:pointer;transition:.2s;font-size:15px;line-height:1.5}
+.option-card:hover,.option-card.selected{background:#ff1493;color:#fff}
+.result-header{font-size:20px;text-align:center;margin-bottom:24px;letter-spacing:3px;color:#ff69b4}
+.char-name{font-size:26px;color:#ff69b4;text-align:center;margin-bottom:8px}
+.char-sub{font-size:12px;color:#888;text-align:center;letter-spacing:2px;margin-bottom:20px}
+.chart-box{width:100%;height:260px;margin-bottom:20px;position:relative}
+.chart-box canvas{display:block}
+.chart-fallback{display:none;position:absolute;inset:0;text-align:center;color:#888;font-size:13px;padding-top:110px;border:1px dashed #444;border-radius:12px}
+.desc-box{background:rgba(255,255,255,.06);padding:16px;border-radius:12px;margin-bottom:20px;line-height:1.7;font-size:14px;color:#ddd}
+.char-info{font-size:12px;color:#888;text-align:center;letter-spacing:1px;margin:-10px 0 20px}
+.works-box{background:rgba(255,255,255,.06);padding:14px 16px;border-radius:12px;margin-bottom:20px;line-height:1.7;font-size:13px;color:#bbb}
+.works-box strong{color:#ff69b4}
+.sim-box{background:rgba(0,255,150,.08);border:1px solid rgba(0,255,150,.25);padding:14px 16px;border-radius:12px;margin-bottom:14px;line-height:1.7;font-size:13px;color:#b8ffdd}
+.sim-box h4{font-size:13px;color:#7dffc4;margin:0 0 6px}
+.sim-box.diff{background:rgba(255,170,60,.08);border:1px solid rgba(255,170,60,.25);color:#ffd9a8}
+.sim-box.diff h4{color:#ffc16b}
+/* ---------- 结果页：左肖像 + 右雷达 双栏 ---------- */
+.hero-row{display:flex;gap:14px;align-items:flex-start;margin-bottom:20px}
+.hero-left{flex:0 0 42%;min-width:0}
+.hero-right{flex:1;min-width:0}
+.portrait-card{background:#fff;padding:8px 8px 26px;border-radius:6px;box-shadow:0 8px 22px rgba(0,0,0,.5);position:relative;transform:rotate(-1.5deg)}
+.portrait-card img{width:100%;display:block;border-radius:3px;aspect-ratio:3/4;object-fit:cover;background:#241a2e}
+.portrait-fallback{display:none;width:100%;aspect-ratio:3/4;align-items:center;justify-content:center;background:linear-gradient(160deg,#2a1b38,#1a1024);border-radius:3px;color:#ff69b4;font-size:16px;letter-spacing:2px;text-align:center;padding:8px;line-height:1.6}
+.hero-row .chart-box{height:180px;margin-bottom:12px}
+.quote-card{margin-top:14px;background:rgba(255,255,255,.05);border-left:3px solid #ff1493;border-radius:8px;padding:12px;font-size:12px;line-height:1.85;color:#cfc6d6}
+.quote-card .q-text{font-style:italic;color:#ead9ee}
+.quote-card .q-from{margin-top:8px;color:#8a7f92;font-size:11px;text-align:right}
+.analysis-box{background:rgba(255,255,255,.06);padding:16px;border-radius:12px;margin-bottom:16px;line-height:1.9;font-size:13.5px;color:#ddd}
+.analysis-box .an-label{display:inline-block;font-size:11px;color:#ff69b4;border:1px solid rgba(255,20,147,.5);padding:1px 8px;border-radius:10px;margin-bottom:10px}
+.tags{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:24px}
+.tag{background:rgba(255,255,255,.1);padding:6px 14px;border-radius:20px;font-size:13px}
+.action-btn{width:100%;padding:16px;border-radius:30px;border:none;font-size:16px;cursor:pointer;margin-bottom:12px}
+.action-main{background:#ff1493;color:#fff;font-weight:bold}
+.action-outline{background:transparent;border:1px solid #ff1493;color:#ff69b4}
+.history-item{background:#1e1e1e;border-radius:12px;padding:16px;margin-bottom:12px;border-left:3px solid #ff1493;position:relative}
+.history-date{font-size:12px;color:#888;margin-bottom:6px}
+.history-name{font-size:17px;color:#ff69b4;margin-bottom:6px}
+.history-score{font-size:13px;color:#bbb;line-height:1.6}
+.history-del{position:absolute;right:12px;top:12px;background:transparent;border:1px solid #444;color:#888;font-size:12px;padding:4px 10px;border-radius:10px;cursor:pointer}
+.history-del:active{border-color:#ff1493;color:#ff69b4}
+.clear-btn{width:100%;padding:12px;margin-top:12px;background:transparent;border:1px dashed #444;color:#666;font-size:13px;border-radius:12px;cursor:pointer}
+.empty-tip{text-align:center;color:#666;margin-top:80px;line-height:2}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:999;align-items:center;justify-content:center;padding:20px}
+.modal.active{display:flex}
+.modal-content{background:#1e1e1e;border-radius:20px;padding:28px 22px;width:100%;max-width:360px;border:1px solid #ff1493}
+.modal-content h3{font-size:20px;margin-bottom:12px;text-align:center;color:#ff69b4}
+.modal-content p{font-size:14px;color:#bbb;line-height:1.6;margin-bottom:20px;text-align:center}
+.follow-btn{display:block;text-align:center;padding:14px;border-radius:12px;margin-bottom:12px;text-decoration:none;font-size:15px;font-weight:bold}
+.follow-bili{background:#fb7299;color:#fff}
+.follow-douyin{background:#161823;color:#fff;border:1px solid #444}
+.unlock-btn{width:100%;padding:15px;border-radius:30px;border:none;background:#ff1493;color:#fff;font-size:16px;font-weight:bold;cursor:pointer;margin-top:8px}
+.cancel-btn{width:100%;padding:12px;border:none;background:transparent;color:#666;font-size:14px;cursor:pointer;margin-top:8px}
+.loading-spinner{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .6s linear infinite;vertical-align:middle;margin-right:6px}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style> 
+    </head> 
+    <body> 
+        <div id="page-home" class="page active"> 
+            <div class="tip-bar" id="tipBar">
+                建议在 <b>B站</b> 或 <b>抖音</b> 内打开本页面，方便保存结果与解锁详细版。
+            </div> 
+            <div class="logo">
+                语言逻辑风格测试
+            </div> 
+            <div class="subtitle">
+                测测你像谁
+            </div> 
+            <button class="home-btn btn-main" onclick="startQuiz('simple')"><span>开启测试</span><span>→</span></button> 
+            <button class="home-btn btn-detail" onclick="tryDetail()"><span>详细测试</span><span class="lock-tag" id="lockTag">🔒 需关注</span></button> 
+            <button class="home-btn btn-history" onclick="showHistory()"><span>历史记录</span><span>→</span></button> 
+            <div class="home-footer">© 你的作者名</div> 
+        </div> 
+
+        <div id="page-quiz" class="page"> 
+            <div class="quiz-top"> 
+                <button class="quiz-back" onclick="quitQuiz()">← 退出</button> 
+                <span class="quiz-counter" id="quizCounter">1 / 3</span> 
+            </div> 
+            <div id="progressFill"></div> 
+            <div id="quizContainer"></div> 
+        </div> 
+
+        <div id="page-result" class="page"> 
+            <div class="result-header">YOUR RESULT</div> 
+            <div class="char-name" id="charName">—</div> 
+            <div class="char-sub" id="charSub">DIMENSION PERSONA</div>
+            <div class="char-info" id="charInfo"></div> 
+            <div class="hero-row">
+                <div class="hero-left">
+                    <div class="portrait-card">
+                        <img id="charPortrait" alt="人物肖像" onerror="this.style.display='none';document.getElementById('portraitFallback').style.display='flex';">
+                        <div class="portrait-fallback" id="portraitFallback"><span id="portraitName">—</span></div>
+                    </div>
+                    <div class="quote-card" id="quoteBox"></div>
+                </div>
+                <div class="hero-right">
+                    <div class="chart-box"> 
+                        <canvas id="radarChart"></canvas> 
+                        <div class="chart-fallback" id="chartFallback">图表加载失败，请查看下方分数</div> 
+                    </div> 
+                    <div class="analysis-box" id="descBox"></div>
+                </div>
+            </div>
+            <div class="works-box" id="worksBox"></div> 
+            <div class="tags" id="tagBox"></div>
+            <div class="sim-box" id="similarBox"></div>
+            <div class="sim-box diff" id="diffBox"></div> 
+            <button class="action-btn action-main" onclick="retryQuiz()">再测一次</button> 
+            <button class="action-btn action-outline" onclick="goHome()">回到首页</button> 
+            <button class="action-btn action-outline" onclick="showHistory()">查看历史记录</button> 
+        </div> 
+
+        <div id="page-history" class="page"> 
+            <div class="result-header">历史记录</div> 
+            <div id="historyList"></div> 
+            <button class="clear-btn" id="clearHistoryBtn" onclick="clearHistory()">清空全部记录</button> 
+            <button class="action-btn action-outline" style="margin-top:24px" onclick="goHome()">返回首页</button> 
+        </div> 
+
+        <!-- 解锁弹窗 -->
+        <div id="modal-unlock" class="modal"> 
+            <div class="modal-content"> 
+                <h3>解锁详细测试</h3> 
+                <p id="unlockMsg">请先在 <b>B站</b> 或 <b>抖音 App</b> 内打开本页面，并使用你自己的账号关注作者，才能解锁。</p> 
+                <button class="cancel-btn" onclick="closeModal()">我知道了</button> 
+            </div> 
+        </div> 
+
+        <script>
+/* ================================================================
+   1. 平台环境探测
+   ================================================================ */
+const Platform = Object.freeze({
+  BILIBILI: 'bilibili',
+  DOUYIN: 'douyin',
+  UNKNOWN: 'unknown'
+});
+
+const PLATFORM_RULES = [
+  [Platform.BILIBILI, /bilibili|biliApp|BiliComic/i],
+  [Platform.DOUYIN, /aweme|douyin|bytedance/i]
+];
+
+let _platformCache = null;
+
+function detectPlatform(ua) {
+  ua = ua || navigator.userAgent;
+  if (_platformCache && _platformCache.ua === ua) return _platformCache.platform;
+  let platform = Platform.UNKNOWN;
+  for (const [p, re] of PLATFORM_RULES) {
+    if (re.test(ua)) { platform = p; break; }
+  }
+  _platformCache = { ua, platform };
+  return platform;
+}
+
+function isInAppWebView(platform) {
+  const ua = navigator.userAgent;
+  if (platform === Platform.DOUYIN) {
+    return /aweme/i.test(ua) || typeof window.bytedance !== 'undefined';
+  }
+  if (platform === Platform.BILIBILI) {
+    return /biliApp|bilibili/i.test(ua);
+  }
+  return false;
+}
+
+/* ================================================================
+   2. 解锁守卫
+   ================================================================ */
+const API_ENDPOINTS = {
+  issueTicket: '/api/follow/ticket',
+  verify: '/api/follow/verify',
+  status: '/api/follow/status'
+};
+
+let _inflightStatus = null;
+
+async function fetchUnlockStatus(signal) {
+  if (_inflightStatus) return _inflightStatus;
+  _inflightStatus = fetch(API_ENDPOINTS.status, {
+    credentials: 'include',
+    signal
+  })
+    .then(r => r.ok ? r.json() : { unlocked: false })
+    .catch(() => ({ unlocked: false }))
+    .finally(() => { _inflightStatus = null; });
+  return _inflightStatus;
+}
+
+async function handleDetailTestClick({ onBlocked, onReady }) {
+  const platform = detectPlatform();
+  if (platform === Platform.UNKNOWN || !isInAppWebView(platform)) {
+    onBlocked({ reason: 'PLATFORM_MISMATCH', message: '请在 B 站或抖音 App 内打开本页面，并使用你自己的账号完成关注后再解锁。' });
+    return;
+  }
+  const { unlocked } = await fetchUnlockStatus();
+  if (unlocked) { onReady(); return; }
+  try {
+    const res = await fetch(`${API_ENDPOINTS.issueTicket}?platform=${platform}`, { credentials: 'include' });
+    if (!res.ok) throw new Error('Ticket issuance failed');
+    const { authUrl } = await res.json();
+    location.href = authUrl;
+  } catch (err) {
+    onBlocked({ reason: 'TICKET_FAILED', message: '验证服务暂时不可用，请稍后重试。' });
+  }
+}
+
+async function completeFollowVerify() {
+  const params = new URLSearchParams(location.search);
+  const code = params.get('code');
+  const state = params.get('state');
+  if (!code || !state) return false;
+  try {
+    const res = await fetch(API_ENDPOINTS.verify, {
+      method: 'POST',
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ code, state })
+    });
+    if (!res.ok) return false;
+    const data = await res.json();
+    return data.unlocked === true;
+  } catch { return false; }
+}
+
+/* ================================================================
+   3. 题库与角色数据（已补全）
+   ================================================================ */
+/* ================================================================
+   3a. 维度体系（8 维）
+   评分规则：选项分值 +N 表示实际 +N/SCORE_SCALE（如 +3 = +0.3），
+   用于让维度图打分更细、显示范围更可控。
+   ================================================================ */
+var SCORE_SCALE = 10;
+
+var DIMENSIONS = [
+  { key: "logic",       label: "逻辑",       desc: "语言逻辑思维：表达连贯、有条理、一致" },
+  { key: "jump",        label: "跳跃",       desc: "发散思维与创造联想" },
+  { key: "clarity",     label: "清晰度",     desc: "明确性，每一步都能让人听懂" },
+  { key: "structure",   label: "结构化",     desc: "外在语言框架与层次感" },
+  { key: "critical",    label: "批判性",     desc: "审视质疑假设，区分事实与观点" },
+  { key: "dialectical", label: "辩证性",     desc: "对立/多角度看待，正反综合判断" },
+  { key: "agility",     label: "敏捷性",     desc: "即时组织、灵活应对与反驳" },
+  { key: "abstract",    label: "抽象与具象", desc: "理论与实践自由切换，化繁为简" }
+];
+
+var simpleQuestions = [
+  {text:"题1：别人讲了一个结论，你判断它靠不靠谱时，首先会：",options:[
+    {text:"A. 追问他背后的依据和推理过程。",scores:{logic:4,critical:2}},
+    {text:"B. 凭直觉判断，很快就有答案。",scores:{agility:2,jump:1}},
+    {text:"C. 马上想到一个反例去检验它。",scores:{jump:3,critical:3}},
+    {text:"D. 看它有没有说清适用条件，分情况看。",scores:{dialectical:3,clarity:2}}]},
+  {text:"题2：讨论问题时，你最容易出现哪种状态：",options:[
+    {text:"A. 由一个点联想到另一个毫不相干的领域。",scores:{jump:4,abstract:2}},
+    {text:"B. 紧扣当前问题，一步步往下推。",scores:{logic:3,clarity:2}},
+    {text:"C. 先搭个框架，再把内容往里放。",scores:{structure:3,logic:2}},
+    {text:"D. 先质疑我们为什么要讨论这个。",scores:{critical:3}}]},
+  {text:"题3：你向别人解释一个新概念时，习惯：",options:[
+    {text:"A. 用对方熟悉的例子，一步一步讲清楚。",scores:{clarity:4,abstract:2}},
+    {text:"B. 先给结论，再补理由。",scores:{logic:3,agility:2}},
+    {text:"C. 打个比方，让对方自己体会。",scores:{jump:2,abstract:3}},
+    {text:"D. 从定义和边界讲起，讲准确。",scores:{structure:3,clarity:2}}]},
+  {text:"题4：做工作汇报时，你更倾向：",options:[
+    {text:"A. 按背景-现状-问题-建议分点讲。",scores:{structure:4,logic:2}},
+    {text:"B. 想到哪说到哪，尽量说全。",scores:{jump:2,clarity:1}},
+    {text:"C. 先把最重要的一句话甩出来。",scores:{agility:3,logic:2}},
+    {text:"D. 边说边确认对方每一步都懂了。",scores:{clarity:3,structure:1}}]},
+  {text:"题5：看到一篇「权威专家说××」的文章，你第一反应：",options:[
+    {text:"A. 这个结论的证据和样本是什么？",scores:{critical:4,logic:2}},
+    {text:"B. 专家说的应该靠谱，先记下来。",scores:{clarity:1,logic:1}},
+    {text:"C. 有道理，但可能也有另一面。",scores:{dialectical:3,critical:2}},
+    {text:"D. 不管真假，这个角度挺新鲜。",scores:{jump:3}}]},
+  {text:"题6：和持相反观点的人讨论，你更可能：",options:[
+    {text:"A. 先承认对方有对的地方，再摆自己的理由。",scores:{dialectical:4,logic:2}},
+    {text:"B. 直接指出对方的逻辑漏洞。",scores:{critical:3,logic:2}},
+    {text:"C. 快速反驳，不让对方占上风。",scores:{agility:3}},
+    {text:"D. 换个角度，找一个双方都接受的讲法。",scores:{abstract:2,dialectical:3}}]},
+  {text:"题7：会议上突然被点名发言，你通常：",options:[
+    {text:"A. 马上组织语言，先回应再补充。",scores:{agility:4,logic:1}},
+    {text:"B. 先想清楚再开口，哪怕慢一点。",scores:{logic:2,clarity:2}},
+    {text:"C. 用一个比喻先撑住场面。",scores:{abstract:2,jump:2}},
+    {text:"D. 反问对方一个问题，争取时间。",scores:{critical:2,agility:2}}]},
+  {text:"题8：解释一个抽象理论时，你会：",options:[
+    {text:"A. 找一个生活里的具体例子来讲。",scores:{abstract:4,clarity:2}},
+    {text:"B. 用专业术语，保证严谨准确。",scores:{structure:2,logic:2}},
+    {text:"C. 画个图或打个比方。",scores:{jump:2,abstract:3}},
+    {text:"D. 先讲理论框架，再举例说明。",scores:{structure:3,abstract:2}}]},
+  {text:"题9：别人讲了一个有明显漏洞的结论，你更倾向：",options:[
+    {text:"A. 顺着他的推理，找到断掉的那一环。",scores:{logic:4,critical:2}},
+    {text:"B. 直接指出问题，并给出理由。",scores:{critical:3,agility:2}},
+    {text:"C. 说换个角度看也可能成立。",scores:{dialectical:3}},
+    {text:"D. 先记下来，回头再细想。",scores:{clarity:2,jump:1}}]},
+  {text:"题10：头脑风暴时你更像：",options:[
+    {text:"A. 抛出一堆天马行空的想法，不管可行性。",scores:{jump:4,abstract:1}},
+    {text:"B. 先定框架，再在框架内想。",scores:{structure:3,logic:2}},
+    {text:"C. 质疑这些想法到底有没有用。",scores:{critical:3}},
+    {text:"D. 把大家的想法串起来，形成新点子。",scores:{dialectical:2,jump:3}}]},
+  {text:"题11：你发消息给别人，通常更像：",options:[
+    {text:"A. 短句，一句话一个意思，保证好懂。",scores:{clarity:4,logic:1}},
+    {text:"B. 结论先行，理由放在后面。",scores:{logic:3,agility:1}},
+    {text:"C. 用表情和语气词，让表达更鲜活。",scores:{abstract:2,jump:1}},
+    {text:"D. 分点列出来，一二三四。",scores:{structure:3,clarity:2}}]},
+  {text:"题12：讲一个复杂项目时，你会：",options:[
+    {text:"A. 先讲整体结构，再拆成模块。",scores:{structure:4,logic:2}},
+    {text:"B. 直接讲最关键的难点。",scores:{agility:2,logic:2}},
+    {text:"C. 用一个比喻概括整个项目。",scores:{abstract:3,jump:2}},
+    {text:"D. 从为什么做讲起，让人先理解动机。",scores:{clarity:2,dialectical:2}}]},
+  {text:"题13：团队都说「这个方案很好」时，你会：",options:[
+    {text:"A. 问一句有没有可能想漏了什么。",scores:{critical:4,dialectical:2}},
+    {text:"B. 附和，觉得大家说得有道理。",scores:{clarity:1,logic:1}},
+    {text:"C. 提出一个可能的失败场景。",scores:{critical:3,jump:2}},
+    {text:"D. 说先试试看，不行再改。",scores:{agility:2,dialectical:2}}]},
+  {text:"题14：面对一个两难选择，你习惯：",options:[
+    {text:"A. 列出两边的利弊，再权衡。",scores:{dialectical:4,structure:2}},
+    {text:"B. 凭直觉选一个，尽快决定。",scores:{agility:3,jump:1}},
+    {text:"C. 问有没有第三条路。",scores:{jump:3,critical:2}},
+    {text:"D. 先想清楚自己更看重什么。",scores:{critical:2,clarity:2}}]},
+  {text:"题15：有人突然反驳你，你通常：",options:[
+    {text:"A. 立刻接住，边想边回应。",scores:{agility:4}},
+    {text:"B. 先停一下，理清思路再回应。",scores:{logic:2,clarity:2}},
+    {text:"C. 承认对方有道理，再找平衡点。",scores:{dialectical:3,clarity:1}},
+    {text:"D. 反问他一句，看他的依据。",scores:{critical:3,agility:1}}]},
+  {text:"题16：别人听不懂你的专业内容时，你会：",options:[
+    {text:"A. 换成大白话和具体例子重讲一遍。",scores:{abstract:4,clarity:3}},
+    {text:"B. 再用更准确的专业术语解释一遍。",scores:{structure:2,logic:2}},
+    {text:"C. 打个生活化的比方。",scores:{abstract:3,jump:2}},
+    {text:"D. 问对方哪里没懂，针对性解释。",scores:{clarity:3,logic:2}}]},
+  /* ---------- 进阶题（17–30）---------- */
+  {text:"题17：让你写一段操作说明给别人照着做，你最在意：",options:[
+    {text:"A. 步骤顺序不能乱，一步对应一个动作。",scores:{structure:4,clarity:2}},
+    {text:"B. 每句都不能有歧义，让人一看就懂。",scores:{clarity:4,logic:1}},
+    {text:"C. 先讲清楚为什么要这么做。",scores:{dialectical:2,abstract:2}},
+    {text:"D. 尽量短，能省的字都省掉。",scores:{agility:2,abstract:2}}]},
+  {text:"题18：当你发现自己论证里的某个前提站不住时，你会：",options:[
+    {text:"A. 立刻停下，重新检查整条推理链。",scores:{logic:4,critical:3}},
+    {text:"B. 承认错了，把结论也一起改掉。",scores:{critical:4,dialectical:2}},
+    {text:"C. 先看这个前提如果换掉，结论还成不成立。",scores:{dialectical:3,logic:2}},
+    {text:"D. 有点懊恼，但很快转向新的想法。",scores:{agility:2,jump:2}}]},
+  {text:"题19：读完一本书，你记住最多的往往是：",options:[
+    {text:"A. 几个精妙的比喻或画面。",scores:{jump:3,abstract:3}},
+    {text:"B. 作者的核心论点和推理。",scores:{logic:3,critical:2}},
+    {text:"C. 整体的结构脉络和章节安排。",scores:{structure:4}},
+    {text:"D. 它让我联想到的其他领域。",scores:{jump:4,abstract:2}}]},
+  {text:"题20：别人用一个比喻向你解释一件事，你会：",options:[
+    {text:"A. 顺着这个比喻继续往下想。",scores:{jump:3,abstract:2}},
+    {text:"B. 追问这个比喻哪里能对应、哪里对不上。",scores:{critical:4,logic:2}},
+    {text:"C. 觉得懂了个大概，细节先不管。",scores:{clarity:1,jump:1}},
+    {text:"D. 试着换一个更贴切的比喻。",scores:{abstract:3,jump:3}}]},
+  {text:"题21：一件复杂的事需要你当场拍板，你会：",options:[
+    {text:"A. 抓最关键的那一点，先定方向。",scores:{agility:4,logic:2}},
+    {text:"B. 快速列出几个选项，当场比较。",scores:{agility:3,structure:2}},
+    {text:"C. 先问清最基本的前提再决定。",scores:{critical:3,logic:2}},
+    {text:"D. 说给我十分钟，我想清楚再答。",scores:{logic:2,clarity:2}}]},
+  {text:"题22：你更受不了下面哪一种表达：",options:[
+    {text:"A. 说了一大段，却不知道重点在哪。",scores:{clarity:4,structure:2}},
+    {text:"B. 东一句西一句，没有层次。",scores:{structure:4,logic:2}},
+    {text:"C. 全是正确的废话，没有自己的判断。",scores:{critical:4,dialectical:1}},
+    {text:"D. 太干巴巴，一点画面感都没有。",scores:{jump:3,abstract:2}}]},
+  {text:"题23：复盘一次失败，你的第一反应是：",options:[
+    {text:"A. 找出当时哪个判断出了错。",scores:{critical:4,logic:2}},
+    {text:"B. 想想如果重来，会走哪条不同的路。",scores:{jump:2,dialectical:2}},
+    {text:"C. 把过程按阶段拆开，看哪一环最弱。",scores:{structure:4,logic:1}},
+    {text:"D. 接受它，情绪理顺了继续往前走。",scores:{agility:2,clarity:2}}]},
+  {text:"题24：面对一份信息量很大的材料，你会：",options:[
+    {text:"A. 先扫一遍结构，再分块细读。",scores:{structure:4,logic:2}},
+    {text:"B. 先找结论，再倒回去看支撑。",scores:{logic:3,agility:2}},
+    {text:"C. 一边读一边标出可疑之处。",scores:{critical:4}},
+    {text:"D. 先抓几个关键词，自己脑补全貌。",scores:{jump:3,abstract:2}}]},
+  {text:"题25：跟人争到僵持不下时，你通常会：",options:[
+    {text:"A. 找出双方其实都认同的那部分。",scores:{dialectical:4,clarity:1}},
+    {text:"B. 换一种说法，再讲一遍我的立场。",scores:{agility:3,clarity:2}},
+    {text:"C. 指出对方论证里最薄的一环。",scores:{critical:3,logic:2}},
+    {text:"D. 提议把两种观点都先记下来，各留一半。",scores:{dialectical:3,structure:2}}]},
+  {text:"题26：你想说服一个人接受你的看法，你更依赖：",options:[
+    {text:"A. 把因果关系讲得让他无从反驳。",scores:{logic:4,clarity:2}},
+    {text:"B. 讲一个他能代入的具体例子。",scores:{abstract:3,clarity:2}},
+    {text:"C. 先站到他的角度，再慢慢带过去。",scores:{dialectical:4}},
+    {text:"D. 直接给结论，让他自己去验证。",scores:{agility:2,critical:2}}]},
+  {text:"题27：你读一首诗，最先被什么打动：",options:[
+    {text:"A. 奇特的意象和联想。",scores:{jump:4,abstract:2}},
+    {text:"B. 精准到不能再改的字句。",scores:{clarity:3,logic:2}},
+    {text:"C. 层层递进的结构和节奏。",scores:{structure:3,logic:2}},
+    {text:"D. 字里行间那点说不清的情绪。",scores:{abstract:3,dialectical:2}}]},
+  {text:"题28：进入一个完全陌生的领域，你的第一步是：",options:[
+    {text:"A. 先找这个领域的整体地图和框架。",scores:{structure:4,logic:2}},
+    {text:"B. 直接上手试，边做边学。",scores:{agility:3,jump:2}},
+    {text:"C. 找一两个核心概念先吃透。",scores:{abstract:3,clarity:2}},
+    {text:"D. 先问它和我已知的东西有什么相通。",scores:{jump:3,abstract:3}}]},
+  {text:"题29：你想让一句话更有力量，你会：",options:[
+    {text:"A. 删到只剩最关键的几个字。",scores:{clarity:4,logic:2}},
+    {text:"B. 加一个形象的比喻，让它可说可感。",scores:{abstract:3,jump:2}},
+    {text:"C. 把前后因果补全，让它无可辩驳。",scores:{logic:4,structure:2}},
+    {text:"D. 换成一句反问，把问题抛回给对方。",scores:{critical:3,agility:2}}]},
+  {text:"题30：回头看自己三年前说过的话，你更可能：",options:[
+    {text:"A. 觉得当时想得太浅，现在能说清更多。",scores:{critical:4,logic:2}},
+    {text:"B. 觉得有些想法其实现在也成立。",scores:{dialectical:3,clarity:1}},
+    {text:"C. 觉得那时的表达真笨拙，但真诚。",scores:{clarity:2,abstract:2}},
+    {text:"D. 惊讶自己当时居然能想到那个角度。",scores:{jump:3,abstract:2}}]}
+];
+
+var detailQuestions = [];
+
+var personas = [
+  /* ============ 国内 10 位 ============ */
+  {name:"鲁迅",img:"img/luxun.jpg",title:"文学家 · 思想家",period:"1881–1936",nation:"中国",sub:"高批判 · 高逻辑 · 高抽象",vec:{logic:85,jump:50,clarity:45,structure:55,critical:95,dialectical:70,agility:75,abstract:80},works:"《狂人日记》《阿Q正传》《呐喊》《彷徨》",quote:"其实地上本没有路，走的人多了，也便成了路。",quoteFrom:"《故乡》",desc:"中国现代文学奠基人。以杂文和小说剖析国民性与社会痼疾，文字冷峻犀利、逻辑严密、入木三分。《狂人日记》是中国第一篇现代白话小说。"},
+  {name:"冰心",img:"img/bingxin.jpg",title:"作家 · 诗人",period:"1900–1999",nation:"中国",sub:"高清晰 · 高温度 · 低批判",vec:{logic:60,jump:30,clarity:92,structure:50,critical:20,dialectical:45,agility:35,abstract:85},works:"《繁星》《春水》《寄小读者》《小桔灯》",quote:"成功的花，人们只惊羡她现时的明艳！然而当初她的芽儿，浸透了奋斗的泪泉。",quoteFrom:"《繁星》",desc:"以清新隽永的文笔著称，倡导「爱的哲学」。文字明白如话、温柔细腻，善于把抽象情感化为具体意象，温暖了一代代读者。"},
+  {name:"老舍",img:"img/laoshe.jpg",title:"作家 · 人民艺术家",period:"1899–1966",nation:"中国",sub:"高清晰 · 高温度 · 幽默",vec:{logic:65,jump:55,clarity:90,structure:55,critical:50,dialectical:50,agility:65,abstract:80},works:"《骆驼祥子》《四世同堂》《茶馆》",quote:"人若是看透了自己，便不会小看别人。",quoteFrom:"《骆驼祥子》",desc:"京味文学大师，语言幽默通俗、市井气息浓厚。善于把深刻的社会观察藏在平实风趣的表达里，被誉为「人民艺术家」。"},
+  {name:"沈从文",img:"img/shencongwen.jpg",title:"作家 · 文物学家",period:"1902–1988",nation:"中国",sub:"高具象 · 高抒情 · 低批判",vec:{logic:50,jump:45,clarity:80,structure:45,critical:25,dialectical:40,agility:30,abstract:70},works:"《边城》《长河》《湘行散记》",quote:"我行过许多地方的桥，看过许多次数的云，喝过许多种类的酒，却只爱过一个正当最好年龄的人。",quoteFrom:"《湘行散记》",desc:"以田园牧歌式的笔触描绘湘西风土人情，文字清澈纯净、意境优美。晚年转向文物研究，是横跨文学与学术的通才。"},
+  {name:"钱钟书",img:"img/qianzhongshu.jpg",title:"作家 · 学者",period:"1910–1998",nation:"中国",sub:"高逻辑 · 高跳跃 · 高敏捷",vec:{logic:85,jump:80,clarity:55,structure:60,critical:80,dialectical:65,agility:80,abstract:85},works:"《围城》《管锥编》《谈艺录》",quote:"婚姻是一座围城，城外的人想进去，城里的人想出来。",quoteFrom:"《围城》",desc:"学贯中西，以机智幽默与博学著称。《围城》妙喻连珠、讽刺入骨，展现了对人情世故的深刻洞察与超凡的语言才华。"},
+  {name:"张爱玲",img:"img/zhangailing.jpg",title:"作家",period:"1920–1995",nation:"中国",sub:"高抽象 · 高批判 · 高跳跃",vec:{logic:60,jump:75,clarity:55,structure:55,critical:80,dialectical:50,agility:60,abstract:85},works:"《倾城之恋》《金锁记》《红玫瑰与白玫瑰》",quote:"于千万人之中遇见你所要遇见的人，于千万年之中，时间的无涯的荒野里，没有早一步，也没有晚一步。",quoteFrom:"《爱》",desc:"以苍凉笔调写尽都市男女的爱恨，意象精警、比喻奇崛，对人性与世态洞察入微。语言华丽又克制，被称为「最会讲故事的人」。"},
+  {name:"杨振宁",img:"img/yangzhenning.jpg",title:"物理学家",period:"1922–",nation:"中国（美籍）",sub:"高逻辑 · 高抽象 · 高结构化",vec:{logic:95,jump:60,clarity:75,structure:80,critical:70,dialectical:55,agility:50,abstract:90},works:"宇称不守恒（诺贝尔奖）· 杨-米尔斯规范场论",quote:"宁拙毋巧，宁朴毋华。",quoteFrom:"治学格言",desc:"诺贝尔物理学奖得主。以深邃的物理直觉与严谨的逻辑，提出宇称不守恒与规范场论，深刻改变了现代物理学的面貌。"},
+  {name:"钱学森",img:"img/qianxuesen.jpg",title:"科学家 · 系统工程学家",period:"1911–2009",nation:"中国",sub:"高逻辑 · 高结构化 · 高抽象",vec:{logic:95,jump:45,clarity:75,structure:92,critical:65,dialectical:55,agility:45,abstract:80},works:"《工程控制论》· 中国航天与导弹事业奠基",quote:"我的事业在中国，我的成就在中国，我的归宿在中国。",quoteFrom:"归国感言",desc:"「中国航天之父」。以严密的系统工程思维统领复杂工程，把抽象理论转化为国之重器，是理论与实践结合的典范。"},
+  {name:"齐白石",img:"img/qibaishi.jpg",title:"国画大师",period:"1864–1957",nation:"中国",sub:"高抽象 · 高清晰 · 化繁为简",vec:{logic:45,jump:70,clarity:75,structure:40,critical:20,dialectical:35,agility:50,abstract:95},works:"《虾》《蛙声十里出山泉》",quote:"作画妙在似与不似之间，太似为媚俗，不似为欺世。",quoteFrom:"画论",desc:"以「妙在似与不似之间」著称，寥寥数笔即传神。把繁复的自然万物化繁为简，开创了质朴天真的大写意画风。"},
+  {name:"梅兰芳",img:"img/meilanfang.jpg",title:"京剧表演艺术家",period:"1894–1961",nation:"中国",sub:"高敏捷 · 高抽象 · 圆融",vec:{logic:55,jump:50,clarity:70,structure:55,critical:30,dialectical:65,agility:90,abstract:80},works:"《贵妃醉酒》《霸王别姬》《宇宙锋》",quote:"我是个拙笨的学艺者，没有充分的天才，全凭苦学。",quoteFrom:"自述",desc:"京剧「四大名旦」之首，创「梅派」艺术。以圆融典雅的表演和超强的舞台应变能力，把写意的京剧艺术推向世界。"},
+  /* ============ 国外 10 位 ============ */
+  {name:"泰戈尔",img:"img/tagore.jpg",title:"诗人 · 文学家",period:"1861–1941",nation:"印度",sub:"高辩证 · 高抽象 · 高清晰",vec:{logic:60,jump:75,clarity:80,structure:45,critical:40,dialectical:80,agility:50,abstract:85},works:"《吉檀迦利》《飞鸟集》《新月集》",quote:"生如夏花之绚烂，死如秋叶之静美。",quoteFrom:"《飞鸟集》",desc:"亚洲首位诺贝尔文学奖得主。以清新诗意的语言探讨爱、自然与信仰，在东西方思想间架起桥梁，哲思与温情兼备。"},
+  {name:"安徒生",img:"img/andersen.jpg",title:"童话作家",period:"1805–1875",nation:"丹麦",sub:"高跳跃 · 高清晰 · 高想象力",vec:{logic:50,jump:90,clarity:85,structure:50,critical:30,dialectical:45,agility:45,abstract:80},works:"《海的女儿》《丑小鸭》《卖火柴的小女孩》",quote:"仅仅活着是不够的，还需要有阳光、自由，和一点花的芬芳。",quoteFrom:"《丑小鸭》",desc:"以无与伦比的想象力把平凡的世间悲欢写成永恒童话，语言纯净、寓意深刻，孩子读得懂，大人读得透。"},
+  {name:"海明威",img:"img/hemingway.jpg",title:"作家",period:"1899–1961",nation:"美国",sub:"高清晰 · 极简 · 硬朗",vec:{logic:55,jump:35,clarity:90,structure:55,critical:45,dialectical:40,agility:60,abstract:65},works:"《老人与海》《永别了，武器》（诺贝尔文学奖）",quote:"一个人可以被毁灭，但不能被打败。",quoteFrom:"《老人与海》",desc:"以「冰山理论」著称，用极简的文字承载深厚情感。文风硬朗简洁，塑造了硬汉形象，对现代小说影响深远。"},
+  {name:"卡夫卡",img:"img/kafka.jpg",title:"作家",period:"1883–1924",nation:"奥匈帝国（捷克）",sub:"高抽象 · 高跳跃 · 高批判",vec:{logic:50,jump:88,clarity:40,structure:50,critical:80,dialectical:55,agility:35,abstract:92},works:"《变形记》《城堡》《审判》",quote:"一只笼子在寻找一只鸟。",quoteFrom:"《箴言》",desc:"以荒诞的想象揭示现代人的异化与孤独，文字阴郁、隐喻深刻。生前默默无闻，死后被尊为现代主义文学先驱。"},
+  {name:"托尔斯泰",img:"img/tolstoy.jpg",title:"作家",period:"1828–1910",nation:"俄国",sub:"高结构化 · 高辩证 · 宏大",vec:{logic:70,jump:45,clarity:75,structure:88,critical:70,dialectical:80,agility:35,abstract:60},works:"《战争与和平》《安娜·卡列尼娜》《复活》",quote:"幸福的家庭都是相似的，不幸的家庭各有各的不幸。",quoteFrom:"《安娜·卡列尼娜》",desc:"以史诗般的宏大结构刻画时代与人性的全貌，对道德、信仰与社会问题进行深刻的辩证思考，被尊为文学巨匠。"},
+  {name:"加缪",img:"img/camus.jpg",title:"作家 · 哲学家",period:"1913–1960",nation:"法国",sub:"高批判 · 高辩证 · 哲思",vec:{logic:70,jump:55,clarity:70,structure:55,critical:85,dialectical:82,agility:50,abstract:80},works:"《局外人》《鼠疫》《西西弗神话》（诺贝尔文学奖）",quote:"在冬天的正中心，我终于发现在我心里有一个不可战胜的夏天。",quoteFrom:"《重返蒂巴萨》",desc:"存在主义文学代表，探讨「荒谬」与反抗。文字简洁有力、思想深邃，在绝望中寻求人的尊严与意义。"},
+  {name:"爱因斯坦",img:"img/einstein.jpg",title:"物理学家",period:"1879–1955",nation:"德国（美籍）",sub:"高抽象 · 高逻辑 · 高跳跃",vec:{logic:92,jump:90,clarity:70,structure:65,critical:75,dialectical:55,agility:50,abstract:95},works:"相对论 · 光电效应（诺贝尔奖）",quote:"想象力比知识更重要，因为知识是有限的。",quoteFrom:"演讲",desc:"以惊人的想象力与严谨逻辑重塑了时空观念。他相信「想象力比知识更重要」，是抽象思维与化繁为简的巅峰代表。"},
+  {name:"达尔文",img:"img/darwin.jpg",title:"博物学家 · 生物学家",period:"1809–1882",nation:"英国",sub:"高逻辑 · 高结构化 · 重证据",vec:{logic:90,jump:40,clarity:70,structure:80,critical:75,dialectical:50,agility:30,abstract:70},works:"《物种起源》",quote:"能够生存下来的不是最强壮的物种，也不是最聪明的，而是最能适应变化的。",quoteFrom:"《物种起源》",desc:"以数十年细致观察与严谨归纳提出进化论，用海量证据支撑结论，颠覆了人类对生命起源的认知，是科学理性的典范。"},
+  {name:"梵高",img:"img/vangogh.jpg",title:"画家",period:"1853–1890",nation:"荷兰",sub:"高跳跃 · 高抽象 · 激情",vec:{logic:35,jump:88,clarity:45,structure:30,critical:25,dialectical:40,agility:50,abstract:85},works:"《向日葵》《星月夜》《自画像》",quote:"我梦见了画，然后画下了梦。",quoteFrom:"书信",desc:"以炽热的情感和狂放的笔触，把内心的激情化作旋转的星空与燃烧的向日葵。生前潦倒，死后被誉为表现主义先驱。"},
+  {name:"毕加索",img:"img/picasso.jpg",title:"画家 · 雕塑家",period:"1881–1973",nation:"西班牙",sub:"高跳跃 · 高抽象 · 创新",vec:{logic:55,jump:90,clarity:45,structure:50,critical:65,dialectical:55,agility:75,abstract:92},works:"《格尔尼卡》《亚威农少女》",quote:"我用一生去学习像孩子那样画画。",quoteFrom:"自述",desc:"开创立体主义，把物象拆解重组，彻底颠覆传统透视。一生风格多变、创造力惊人，是20世纪最具影响力的艺术家。"}
+];
+
+/* ================================================================
+   4. 核心业务函数（已还原完整实现）
+   ================================================================ */
+var currentQuestions = [], currentIndex = 0, currentMode = "simple";
+var totalScores = emptyScores();
+var maxScores = emptyScores();
+var isLocked = false, radarChart = null;
+
+function emptyScores() {
+  var o = {};
+  for (var i = 0; i < DIMENSIONS.length; i++) o[DIMENSIONS[i].key] = 0;
+  return o;
+}
+
+function normalizeScores(src) {
+  var o = emptyScores();
+  if (src) for (var k in o) o[k] = src[k] || 0;
+  return o;
+}
+
+function buildTags(norm) {
+  var html = "";
+  for (var i = 0; i < DIMENSIONS.length; i++) {
+    var d = DIMENSIONS[i];
+    html += '<span class="tag">' + d.label + ' ' + norm[d.key] + '</span>';
+  }
+  return html;
+}
+
+function formatScoreLine(scores) {
+  var parts = [];
+  for (var i = 0; i < DIMENSIONS.length; i++) {
+    var d = DIMENSIONS[i];
+    parts.push(d.label + ' ' + scores[d.key]);
+  }
+  return parts.join(' · ');
+}
+
+function showPage(id) {
+  var ps = document.querySelectorAll(".page");
+  for (var i = 0; i < ps.length; i++) ps[i].classList.remove("active");
+  var t = document.getElementById(id);
+  if (t) t.classList.add("active");
+  window.scrollTo(0, 0);
+}
+
+function goHome() { showPage("page-home"); refreshLockTag(); }
+
+function calcMaxScores(qs) {
+  var max = emptyScores();
+  for (var i = 0; i < qs.length; i++) {
+    var q = qs[i], qMax = emptyScores();
+    for (var j = 0; j < q.options.length; j++) {
+      var s = q.options[j].scores;
+      for (var k in qMax) {
+        var v = s[k] || 0;
+        if (v > qMax[k]) qMax[k] = v;
+      }
+    }
+    for (var k2 in max) max[k2] += qMax[k2];
+  }
+  for (var k3 in max) max[k3] = max[k3] / SCORE_SCALE;
+  return max;
+}
+
+function normalize(scores, max) {
+  var out = {};
+  for (var k in scores) out[k] = max[k] > 0 ? Math.round(scores[k] / max[k] * 100) : 0;
+  return out;
+}
+
+function matchPersona(norm) {
+  var best = personas[0], bestDist = Infinity;
+  for (var i = 0; i < personas.length; i++) {
+    var p = personas[i], d = 0;
+    for (var k in norm) d += Math.pow(norm[k] - p.vec[k], 2);
+    if (d < bestDist) { bestDist = d; best = p; }
+  }
+  return best;
+}
+
+/* 根据用户实际得分，生成一段「维度剖析」文字 */
+function buildDimensionAnalysis(norm) {
+  var rows = [], i;
+  for (i = 0; i < DIMENSIONS.length; i++) {
+    rows.push({ label: DIMENSIONS[i].label, desc: DIMENSIONS[i].desc, v: norm[DIMENSIONS[i].key] });
+  }
+  rows.sort(function(a, b){ return b.v - a.v; });
+  var top = rows.slice(0, 3);
+  var low = rows.slice(rows.length - 2);
+
+  var topStr = [], lowStr = [];
+  for (i = 0; i < top.length; i++) topStr.push(top[i].label + " " + top[i].v);
+  for (i = 0; i < low.length; i++) lowStr.push(low[i].label + " " + low[i].v);
+
+  var s = "从维度图来看，你最突出的三项是 <b>" + topStr.join("</b>、<b>") + "</b>。";
+  s += "这意味着你更习惯用「" + top[0].desc + "」和「" + top[1].desc + "」的方式去理解和表达——这是你最自然、也最省力的思维路径。";
+  s += "相对偏弱的是 <b>" + lowStr.join("</b>、<b>") + "</b>。这并不是说你不擅长，而是在多维度表达里，你容易把它们放到次要位置；";
+  s += "如果你愿意刻意补强，这里往往是最快能拉开差距的成长空间。";
+  return s;
+}
+
+function buildComparison(norm, persona) {
+  var rows = [];
+  for (var i = 0; i < DIMENSIONS.length; i++) {
+    var d = DIMENSIONS[i];
+    rows.push({ label: d.label, mine: norm[d.key], his: persona.vec[d.key], gap: Math.abs(norm[d.key] - persona.vec[d.key]) });
+  }
+  rows.sort(function(a, b){ return a.gap - b.gap; });
+
+  var similar = rows.slice(0, 3);
+  var different = rows.slice(rows.length - 3).sort(function(a, b){ return b.gap - a.gap; });
+
+  var simText = "";
+  for (var s = 0; s < similar.length; s++) {
+    if (s > 0) simText += "、";
+    simText += similar[s].label + "（你 " + similar[s].mine + " / TA " + similar[s].his + "）";
+  }
+
+  var diffText = "";
+  for (var t = 0; t < different.length; t++) {
+    var r = different[t];
+    var dir = r.mine === r.his ? "基本持平" : (r.mine > r.his ? "你更突出" : "TA 更突出");
+    if (t > 0) diffText += "；";
+    diffText += r.label + "（你 " + r.mine + " / TA " + r.his + "，" + dir + "）";
+  }
+
+  return { similar: simText, different: diffText };
+}
+
+function startQuiz(mode) {
+  var pool = (mode === "detail") ? detailQuestions : simpleQuestions;
+  if (!pool || pool.length === 0) {
+    alert(mode === "detail" ? "详细版题目还在制作中，敬请期待！" : "题库为空");
+    return;
+  }
+  currentMode = mode;
+  currentQuestions = pool;
+  currentIndex = 0;
+  isLocked = false;
+  totalScores = emptyScores();
+  maxScores = calcMaxScores(pool);
+  showPage("page-quiz");
+  renderQuestion();
+}
+
+function renderQuestion() {
+  var container = document.getElementById("quizContainer");
+  container.innerHTML = "";
+  if (currentIndex >= currentQuestions.length) { finishQuiz(); return; }
+
+  var q = currentQuestions[currentIndex];
+  var qEl = document.createElement("div");
+  var titleEl = document.createElement("div");
+  titleEl.className = "question-title";
+  titleEl.innerText = q.text;
+  qEl.appendChild(titleEl);
+
+  for (var i = 0; i < q.options.length; i++) {
+    (function(opt) {
+      var optEl = document.createElement("div");
+      optEl.className = "option-card";
+      optEl.innerText = opt.text;
+      optEl.onclick = function() { selectOption(optEl, opt.scores); };
+      qEl.appendChild(optEl);
+    })(q.options[i]);
+  }
+
+  container.appendChild(qEl);
+  document.getElementById("quizCounter").innerText = (currentIndex + 1) + " / " + currentQuestions.length;
+  updateProgress();
+}
+
+function selectOption(el, scores) {
+  if (isLocked) return;
+  isLocked = true;
+  var cards = document.querySelectorAll(".option-card");
+  for (var i = 0; i < cards.length; i++) cards[i].classList.remove("selected");
+  el.classList.add("selected");
+  for (var k in scores) if (k in totalScores) totalScores[k] += scores[k] / SCORE_SCALE;
+  setTimeout(function() {
+    isLocked = false;
+    currentIndex++;
+    renderQuestion();
+  }, 350);
+}
+
+function updateProgress() {
+  var p = (currentIndex / currentQuestions.length) * 100;
+  document.getElementById("progressFill").style.width = p + "%";
+}
+
+function quitQuiz() { if (confirm("确定退出本次测试？当前进度不会保存")) goHome(); }
+function retryQuiz() { startQuiz(currentMode); }
+
+function finishQuiz() {
+  var norm = normalize(totalScores, maxScores);
+  var persona = matchPersona(norm);
+  document.getElementById("charName").innerText = persona.name;
+  document.getElementById("charSub").innerText = persona.sub;
+  document.getElementById("charInfo").innerText = persona.title + " · " + persona.period + " · " + persona.nation;
+
+  // 左侧肖像（图片缺失时回落到姓名占位）
+  var portrait = document.getElementById("charPortrait");
+  var fallback = document.getElementById("portraitFallback");
+  document.getElementById("portraitName").innerText = persona.name;
+  portrait.style.display = "block";
+  fallback.style.display = "none";
+  portrait.src = persona.img || "";
+
+  // 左侧名言 / 选文
+  document.getElementById("quoteBox").innerHTML =
+    '<div class="q-text">「' + (persona.quote || "（暂无选文）") + '」</div>' +
+    '<div class="q-from">— ' + persona.name + (persona.quoteFrom ? " · " + persona.quoteFrom : "") + '</div>';
+
+  // 右侧：维度剖析 + 人物简介
+  document.getElementById("descBox").innerHTML =
+    '<span class="an-label">维度剖析</span><br>' + buildDimensionAnalysis(norm) +
+    '<br><br><span class="an-label">人物解读</span><br>' + persona.desc;
+
+  document.getElementById("worksBox").innerHTML = "<strong>代表作：</strong>" + persona.works;
+  document.getElementById("tagBox").innerHTML = buildTags(norm);
+  var cmp = buildComparison(norm, persona);
+  document.getElementById("similarBox").innerHTML = "<h4>相似点</h4>" + cmp.similar;
+  document.getElementById("diffBox").innerHTML = "<h4>差异点</h4>" + cmp.different;
+  showPage("page-result");
+  requestAnimationFrame(function() {
+    requestAnimationFrame(function() { drawChart(norm); });
+  });
+  var list = readHistory();
+  list.unshift({
+    id: Date.now() + "-" + Math.random().toString(36).slice(2, 8),
+    date: new Date().toLocaleString("zh-CN"),
+    name: persona.name,
+    sub: persona.sub,
+    scores: norm
+  });
+  writeHistory(list);
+}
+
+function drawChart(norm) {
+  var canvas = document.getElementById("radarChart");
+  var fallback = document.getElementById("chartFallback");
+  if (typeof Chart === "undefined") {
+    canvas.style.display = "none";
+    fallback.style.display = "block";
+    return;
+  }
+  canvas.style.display = "block";
+  fallback.style.display = "none";
+  if (radarChart) { radarChart.destroy(); radarChart = null; }
+  try {
+    radarChart = new Chart(canvas.getContext("2d"), {
+      type: "radar",
+      data: {
+        labels: DIMENSIONS.map(function(d){ return d.label; }),
+        datasets: [{
+          data: DIMENSIONS.map(function(d){ return norm[d.key]; }),
+          backgroundColor: "rgba(255,20,147,0.2)",
+          borderColor: "#ff1493",
+          pointBackgroundColor: "#ff1493",
+          borderWidth: 2
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: { r: { min: 0, max: 100, angleLines: { color: "rgba(255,255,255,0.15)" }, grid: { color: "rgba(255,255,255,0.15)" }, pointLabels: { color: "#fff", font: { size: 13 } }, ticks: { display: false, stepSize: 25 } } },
+        plugins: { legend: { display: false } }
+      }
+    });
+  } catch (e) {
+    canvas.style.display = "none";
+    fallback.style.display = "block";
+  }
+}
+
+function readHistory() {
+  try {
+    var raw = localStorage.getItem("lq_history");
+    if (!raw) return [];
+    var arr = JSON.parse(raw);
+    if (!Array.isArray(arr)) return [];
+    var out = [];
+    for (var i = 0; i < arr.length; i++) {
+      var x = arr[i];
+      if (!x || !x.scores) continue;
+      out.push({
+        id: x.id || ("old-" + i),
+        date: x.date || "",
+        name: x.name || "未知",
+        sub: x.sub || "",
+        scores: normalizeScores(x.scores)
+      });
+    }
+    return out;
+  } catch (e) { return []; }
+}
+
+function writeHistory(arr) {
+  try { localStorage.setItem("lq_history", JSON.stringify(arr.slice(0, 20))); } catch (e) {}
+}
+
+function showHistory() {
+  var list = readHistory();
+  var box = document.getElementById("historyList");
+  var clearBtn = document.getElementById("clearHistoryBtn");
+  if (list.length === 0) {
+    box.innerHTML = '<div class="empty-tip">还没有记录<br>先去测一次吧</div>';
+    clearBtn.style.display = "none";
+  } else {
+    var html = "";
+    for (var i = 0; i < list.length; i++) {
+      var item = list[i];
+      html += '<div class="history-item">' +
+        '<div class="history-date">' + item.date + '</div>' +
+        '<div class="history-name">' + item.name + '</div>' +
+        '<div class="history-score">' + formatScoreLine(item.scores) + '</div>' +
+        '<button class="history-del" onclick="deleteHistory(\'' + item.id + '\')">删除</button>' +
+        '</div>';
+    }
+    box.innerHTML = html;
+    clearBtn.style.display = "block";
+  }
+  showPage("page-history");
+}
+
+function deleteHistory(id) {
+  var list = readHistory(), out = [];
+  for (var i = 0; i < list.length; i++) if (list[i].id !== id) out.push(list[i]);
+  writeHistory(out);
+  showHistory();
+}
+
+function clearHistory() {
+  if (confirm("确定清空全部历史记录？")) {
+    writeHistory([]);
+    showHistory();
+  }
+}
+
+/* ================================================================
+   5. 解锁相关函数
+   ================================================================ */
+async function refreshLockTag() {
+  var tag = document.getElementById("lockTag");
+  if (!tag) return;
+  try {
+    var { unlocked } = await fetchUnlockStatus();
+    if (unlocked) {
+      tag.innerText = "已解锁";
+      tag.style.background = "rgba(0,255,150,0.25)";
+    } else {
+      tag.innerText = "🔒 需关注";
+      tag.style.background = "rgba(255,20,147,0.3)";
+    }
+  } catch {
+    tag.innerText = "🔒 需关注";
+    tag.style.background = "rgba(255,20,147,0.3)";
+  }
+}
+
+function tryDetail() {
+  handleDetailTestClick({
+    onBlocked: function(info) {
+      var msgEl = document.getElementById("unlockMsg");
+      msgEl.innerHTML = info.message;
+      document.getElementById("modal-unlock").classList.add("active");
+    },
+    onReady: function() {
+      startQuiz("detail");
+    }
+  });
+}
+
+function closeModal() {
+  document.getElementById("modal-unlock").classList.remove("active");
+}
+
+async function initApp() {
+  var unlocked = await completeFollowVerify();
+  if (unlocked) {
+    refreshLockTag();
+    console.log('关注验证通过，已解锁');
+  } else {
+    refreshLockTag();
+  }
+  var platform = detectPlatform();
+  if (isInAppWebView(platform)) {
+    var bar = document.getElementById("tipBar");
+    if (bar) bar.classList.add("hide");
+  }
+}
+
+initApp();
+</script>  
+    </body>
+</html>
