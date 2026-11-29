@@ -105,6 +105,43 @@ body{background:#120414;color:#fff;font-family:-apple-system,"PingFang SC","Micr
 .loading-spinner{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .6s linear infinite;vertical-align:middle;margin-right:6px}
 @keyframes spin{to{transform:rotate(360deg)}}
 
+/* ============ 答题选项：相册图片裁切融合（五套随机风格） ============ */
+.option-card{position:relative;overflow:hidden;isolation:isolate;border:none;border-radius:12px;
+  background:rgba(14,11,20,.42);color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.9),0 0 10px rgba(0,0,0,.45);font-weight:600;
+  box-shadow:0 6px 18px rgba(0,0,0,.32);letter-spacing:.3px}
+.option-card::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;
+  background-image:var(--optbg);background-size:cover;background-position:center 32%;background-repeat:no-repeat;
+  transform:scale(1.03);transition:transform .45s ease,filter .3s ease}
+.option-card:hover::before{transform:scale(1.1)}
+.option-card.selected::before{transform:scale(1.12)}
+.option-card.selected{outline:2px solid var(--rose);outline-offset:2px}
+/* 1 胶片横条 */
+#page-quiz[data-optstyle="s1"] .option-card::before{
+  background-image:linear-gradient(90deg,rgba(12,7,16,.78) 0%,rgba(12,7,16,.42) 46%,rgba(12,7,16,.12) 100%),var(--optbg);
+  filter:sepia(.28) contrast(1.06) saturate(.95)}
+/* 2 双色油印 */
+#page-quiz[data-optstyle="s2"] .option-card{border-radius:4px}
+#page-quiz[data-optstyle="s2"] .option-card::before{
+  background-image:linear-gradient(120deg,rgba(255,59,107,.52) 0%,rgba(24,10,26,.82) 100%),var(--optbg);
+  filter:grayscale(1) contrast(1.18)}
+/* 3 暗角特写 */
+#page-quiz[data-optstyle="s3"] .option-card{border-radius:20px}
+#page-quiz[data-optstyle="s3"] .option-card::before{
+  background-image:radial-gradient(130% 130% at 50% 34%,rgba(0,0,0,.02) 0%,rgba(6,18,22,.84) 100%),var(--optbg);
+  filter:saturate(.85) brightness(.96)}
+/* 4 纸带暖调 */
+#page-quiz[data-optstyle="s4"] .option-card{color:#1c1a22;text-shadow:none;border-radius:6px}
+#page-quiz[data-optstyle="s4"] .option-card:hover,#page-quiz[data-optstyle="s4"] .option-card.selected{color:#1c1a22}
+#page-quiz[data-optstyle="s4"] .option-card::before{
+  background-image:linear-gradient(95deg,rgba(246,239,230,.94) 0%,rgba(246,239,230,.78) 58%,rgba(246,239,230,.5) 100%),var(--optbg);
+  filter:sepia(.3) saturate(1.15)}
+/* 5 霓虹反射 */
+#page-quiz[data-optstyle="s5"] .option-card{border-radius:14px}
+#page-quiz[data-optstyle="s5"] .option-card::before{
+  background-image:linear-gradient(115deg,rgba(255,59,107,.45) 0%,rgba(15,181,166,.38) 58%,rgba(10,8,18,.74) 100%),var(--optbg);
+  filter:saturate(1.65) contrast(1.08)}
+@media (max-width:760px){.option-card::before{background-position:center 30%}}
+
 /* ============ 杂志画 × 新拟态 主题 ============ */
 :root{--rose:#ff3b6b;--teal:#0fb5a6;--crim:#e0263c;--dusty:#d8a7b1;--paper:246,239,230;--ink:#1c1a22;--pa:.92}
 body{background:#070510;color:#f3ece2;font-family:Georgia,"Noto Serif SC","Songti SC","Microsoft YaHei",serif}
@@ -805,6 +842,23 @@ function buildComparison(norm, persona) {
   return { similar: simText, different: diffText };
 }
 
+var OPT_SETS = ["s1", "s2", "s3", "s4", "s5"];
+var optSet = "s1";
+var optDeck = [];
+var OPT_IMGS = [];
+for (var _oi = 1; _oi <= 60; _oi++) { OPT_IMGS.push("opt/" + (_oi < 10 ? "0" + _oi : _oi) + ".jpg"); }
+
+function shuffleArr(a) {
+  var arr = a.slice();
+  for (var i = arr.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+  }
+  return arr;
+}
+function resetOptDeck() { optDeck = shuffleArr(OPT_IMGS); }
+function takeOptImg() { if (!optDeck.length) resetOptDeck(); return optDeck.pop(); }
+
 function startQuiz(mode) {
   var pool = (mode === "detail") ? detailQuestions : simpleQuestions;
   if (!pool || pool.length === 0) {
@@ -817,6 +871,9 @@ function startQuiz(mode) {
   isLocked = false;
   totalScores = emptyScores();
   maxScores = calcMaxScores(pool);
+  optSet = OPT_SETS[Math.floor(Math.random() * OPT_SETS.length)];
+  document.getElementById("page-quiz").setAttribute("data-optstyle", optSet);
+  resetOptDeck();
   showPage("page-quiz");
   renderQuestion();
 }
@@ -837,6 +894,7 @@ function renderQuestion() {
     (function(opt) {
       var optEl = document.createElement("div");
       optEl.className = "option-card";
+      optEl.style.setProperty("--optbg", "url('" + takeOptImg() + "')");
       optEl.innerText = opt.text;
       optEl.onclick = function() { selectOption(optEl, opt.scores); };
       qEl.appendChild(optEl);
