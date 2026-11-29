@@ -110,7 +110,8 @@ body{background:#120414;color:#fff;font-family:-apple-system,"PingFang SC","Micr
   background:rgba(14,11,20,.42);color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.9),0 0 10px rgba(0,0,0,.45);font-weight:600;
   box-shadow:0 6px 18px rgba(0,0,0,.32);letter-spacing:.3px}
 .option-card::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;
-  background-image:var(--optbg);background-size:cover;background-position:center 32%;background-repeat:no-repeat;
+  background-image:var(--optbg);background-repeat:no-repeat;
+  background-size:100% 100%,100% 400%;background-position:center,0% var(--optpos,0%);
   transform:scale(1.03);transition:transform .45s ease,filter .3s ease}
 .option-card:hover::before{transform:scale(1.1)}
 .option-card.selected::before{transform:scale(1.12)}
@@ -140,7 +141,7 @@ body{background:#120414;color:#fff;font-family:-apple-system,"PingFang SC","Micr
 #page-quiz[data-optstyle="s5"] .option-card::before{
   background-image:linear-gradient(115deg,rgba(255,59,107,.45) 0%,rgba(15,181,166,.38) 58%,rgba(10,8,18,.74) 100%),var(--optbg);
   filter:saturate(1.65) contrast(1.08)}
-@media (max-width:760px){.option-card::before{background-position:center 30%}}
+@media (max-width:760px){.option-card::before{background-position:center,0% var(--optpos,0%)}}
 
 /* ============ 杂志画 × 新拟态 主题 ============ */
 :root{--rose:#ff3b6b;--teal:#0fb5a6;--crim:#e0263c;--dusty:#d8a7b1;--paper:246,239,230;--ink:#1c1a22;--pa:.92}
@@ -890,15 +891,18 @@ function renderQuestion() {
   titleEl.innerText = q.text;
   qEl.appendChild(titleEl);
 
-  for (var i = 0; i < q.options.length; i++) {
-    (function(opt) {
+  var qImg = takeOptImg();
+  var optN = q.options.length;
+  for (var i = 0; i < optN; i++) {
+    (function(opt, idx) {
       var optEl = document.createElement("div");
       optEl.className = "option-card";
-      optEl.style.setProperty("--optbg", "url('" + takeOptImg() + "')");
+      optEl.style.setProperty("--optbg", "url('" + qImg + "')");
+      optEl.style.setProperty("--optpos", (optN > 1 ? Math.round(idx * 100 / (optN - 1)) : 0) + "%");
       optEl.innerText = opt.text;
       optEl.onclick = function() { selectOption(optEl, opt.scores); };
       qEl.appendChild(optEl);
-    })(q.options[i]);
+    })(q.options[i], i);
   }
 
   container.appendChild(qEl);
