@@ -206,8 +206,8 @@ body{background:#120414;color:#fff;font-family:-apple-system,"PingFang SC","Micr
 
 /* 弹弓 / 小鸡 / 羽毛 */
 #petLayer .sling{position:absolute;width:60px;height:90px;pointer-events:none;filter:drop-shadow(0 8px 12px rgba(0,0,0,.4))}
-.sling .band{transform-origin:30px 46px;transition:transform .45s ease}
-.sling.pull .band{transform:translateY(26px) scaleY(1.25)}
+.sling .band{transform-origin:30px 46px;transition:transform .9s cubic-bezier(.2,.7,.3,1)}
+.sling.pull .band{transform:translateY(30px) scaleY(1.32)}
 #petWrap.pullback{transform:translateY(18px) scale(.92)}
 .chick{position:absolute;width:44px;height:44px;pointer-events:none;transition:transform .45s ease,opacity .45s}
 .chick.hit{transform:translateY(26px) rotate(78deg) scale(.9);opacity:.22}
@@ -1899,16 +1899,16 @@ function playSlingshot() {
   sl.innerHTML = SLING_SVG;
   document.getElementById("petLayer").appendChild(sl);
   var r = w.getBoundingClientRect();
-  w.style.transition = "left .45s ease, top .45s ease, transform .3s ease";
+  w.style.transition = "left .7s ease, top .7s ease, transform .85s cubic-bezier(.2,.7,.3,1)";
   w.style.right = "auto"; w.style.bottom = "auto";
   w.style.left = r.left + "px"; w.style.top = r.top + "px";
   setTimeout(function () { w.style.left = (c[0] + 8) + "px"; w.style.top = (c[1] - 34) + "px"; }, 30);
-  setTimeout(function () { sl.classList.add("pull"); w.classList.add("pullback"); }, 700);
+  setTimeout(function () { sl.classList.add("pull"); w.classList.add("pullback"); }, 900);
   setTimeout(function () {
     w.classList.remove("pullback"); sl.classList.remove("pull");
     launchPet(w, c[0] + 20, c[1] - 20);
-    setTimeout(function () { sl.remove(); }, 700);
-  }, 1500);
+    setTimeout(function () { sl.remove(); }, 600);
+  }, 2450);
   setTimeout(function () {
     sceneBusy = false;
     if (petOn) w.classList.add("bob");
@@ -1916,7 +1916,7 @@ function playSlingshot() {
       showFunText();
       setTimeout(playChicks, 1200);
     }
-  }, 3900);
+  }, 3800);
 }
 
 function launchPet(w, x0, y0) {
@@ -1929,12 +1929,12 @@ function launchPet(w, x0, y0) {
     frames.push({ transform: "translate(" + (nx - x0) + "px," + (ny - y0) + "px)" });
     cx = nx; cy = ny;
   }
-  try { w.animate(frames, { duration: 2100, easing: "cubic-bezier(.3,.1,.5,1)" }); } catch (e) {}
+  try { w.animate(frames, { duration: 1150, easing: "cubic-bezier(.15,.9,.3,1)" }); } catch (e) {}
   setTimeout(function () {
     w.style.transition = "none";
     w.style.left = cx + "px"; w.style.top = cy + "px";
     setTimeout(function () { w.style.transition = ""; }, 60);
-  }, 2150);
+  }, 1180);
 }
 
 function playChicks() {
