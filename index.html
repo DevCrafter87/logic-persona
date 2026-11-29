@@ -30,33 +30,55 @@ body{background:#120414;color:#fff;font-family:-apple-system,"PingFang SC","Micr
 .question-title{font-size:19px;margin-bottom:24px;line-height:1.5}
 .option-card{border:1px solid #ff1493;padding:16px;border-radius:12px;margin-bottom:12px;cursor:pointer;transition:.2s;font-size:15px;line-height:1.5}
 .option-card:hover,.option-card.selected{background:#ff1493;color:#fff}
-.result-header{font-size:20px;text-align:center;margin-bottom:24px;letter-spacing:3px;color:#ff69b4}
-.char-name{font-size:26px;color:#ff69b4;text-align:center;margin-bottom:8px}
-.char-sub{font-size:12px;color:#888;text-align:center;letter-spacing:2px;margin-bottom:20px}
-.chart-box{width:100%;height:260px;margin-bottom:20px;position:relative}
+.result-header{font-size:clamp(18px,1.1vw+10px,24px);text-align:center;margin-bottom:20px;letter-spacing:3px;color:#ff69b4}
+.char-name{font-size:clamp(28px,2.4vw+14px,44px);color:#ff69b4;text-align:center;margin-bottom:6px;font-weight:bold}
+.char-sub{font-size:clamp(11px,.45vw+8px,14px);color:#888;text-align:center;letter-spacing:2px;margin-bottom:12px}
+.char-info{font-size:clamp(11px,.45vw+8px,14px);color:#888;text-align:center;letter-spacing:1px;margin-bottom:20px}
+.chart-box{width:100%;height:clamp(180px,20vh,300px);margin-bottom:14px;position:relative}
 .chart-box canvas{display:block}
-.chart-fallback{display:none;position:absolute;inset:0;text-align:center;color:#888;font-size:13px;padding-top:110px;border:1px dashed #444;border-radius:12px}
-.desc-box{background:rgba(255,255,255,.06);padding:16px;border-radius:12px;margin-bottom:20px;line-height:1.7;font-size:14px;color:#ddd}
-.char-info{font-size:12px;color:#888;text-align:center;letter-spacing:1px;margin:-10px 0 20px}
-.works-box{background:rgba(255,255,255,.06);padding:14px 16px;border-radius:12px;margin-bottom:20px;line-height:1.7;font-size:13px;color:#bbb}
+.chart-fallback{display:none;position:absolute;inset:0;text-align:center;color:#888;font-size:13px;padding-top:80px;border:1px dashed #444;border-radius:12px}
+.works-box{background:rgba(255,255,255,.06);padding:16px 18px;border-radius:12px;margin-bottom:16px;line-height:1.85;font-size:clamp(12px,.5vw+9px,16px);color:#bbb}
 .works-box strong{color:#ff69b4}
-.sim-box{background:rgba(0,255,150,.08);border:1px solid rgba(0,255,150,.25);padding:14px 16px;border-radius:12px;margin-bottom:14px;line-height:1.7;font-size:13px;color:#b8ffdd}
-.sim-box h4{font-size:13px;color:#7dffc4;margin:0 0 6px}
+.sim-box{background:rgba(0,255,150,.08);border:1px solid rgba(0,255,150,.25);padding:16px;border-radius:12px;margin-bottom:14px;line-height:1.85;font-size:clamp(12px,.5vw+9px,16px);color:#b8ffdd}
+.sim-box h4{font-size:clamp(12px,.5vw+9px,16px);color:#7dffc4;margin:0 0 8px}
 .sim-box.diff{background:rgba(255,170,60,.08);border:1px solid rgba(255,170,60,.25);color:#ffd9a8}
 .sim-box.diff h4{color:#ffc16b}
-/* ---------- 结果页：左肖像 + 右雷达 双栏 ---------- */
-.hero-row{display:flex;gap:14px;align-items:flex-start;margin-bottom:20px}
-.hero-left{flex:0 0 42%;min-width:0}
-.hero-right{flex:1;min-width:0}
+/* ---------- 结果页：栅格自适应（手机单列 / 桌面双列）---------- */
+.hero-row{display:grid;grid-template-columns:40% 1fr;grid-template-areas:"portrait radar" "quote analysis" "quote anec";gap:18px;align-items:start;margin-bottom:22px}
+.ga-portrait{grid-area:portrait}
+.ga-quote{grid-area:quote}
+.ga-radar{grid-area:radar}
+.ga-analysis{grid-area:analysis}
+.ga-anec{grid-area:anec}
 .portrait-card{background:#fff;padding:8px 8px 26px;border-radius:6px;box-shadow:0 8px 22px rgba(0,0,0,.5);position:relative;transform:rotate(-1.5deg)}
-.portrait-card img{width:100%;display:block;border-radius:3px;aspect-ratio:3/4;object-fit:cover;background:#241a2e}
-.portrait-fallback{display:none;width:100%;aspect-ratio:3/4;align-items:center;justify-content:center;background:linear-gradient(160deg,#2a1b38,#1a1024);border-radius:3px;color:#ff69b4;font-size:16px;letter-spacing:2px;text-align:center;padding:8px;line-height:1.6}
-.hero-row .chart-box{height:180px;margin-bottom:12px}
-.quote-card{margin-top:14px;background:rgba(255,255,255,.05);border-left:3px solid #ff1493;border-radius:8px;padding:12px;font-size:12px;line-height:1.85;color:#cfc6d6}
+.portrait-card img{width:100%;display:block;border-radius:3px;aspect-ratio:3/4;object-fit:cover;object-position:center 22%;background:#241a2e}
+.portrait-fallback{display:none;width:100%;aspect-ratio:3/4;align-items:center;justify-content:center;background:linear-gradient(160deg,#2a1b38,#1a1024);border-radius:3px;color:#ff69b4;font-size:clamp(15px,.8vw+10px,22px);letter-spacing:2px;text-align:center;padding:8px;line-height:1.6}
+.quote-card{background:rgba(255,255,255,.05);border-left:3px solid #ff1493;border-radius:8px;padding:14px;font-size:clamp(12px,.45vw+9px,15px);line-height:1.85;color:#cfc6d6}
 .quote-card .q-text{font-style:italic;color:#ead9ee}
-.quote-card .q-from{margin-top:8px;color:#8a7f92;font-size:11px;text-align:right}
-.analysis-box{background:rgba(255,255,255,.06);padding:16px;border-radius:12px;margin-bottom:16px;line-height:1.9;font-size:13.5px;color:#ddd}
-.analysis-box .an-label{display:inline-block;font-size:11px;color:#ff69b4;border:1px solid rgba(255,20,147,.5);padding:1px 8px;border-radius:10px;margin-bottom:10px}
+.quote-card .q-from{margin-top:8px;color:#8a7f92;font-size:clamp(10px,.35vw+8px,13px);text-align:right}
+.analysis-box{background:rgba(255,255,255,.06);padding:18px;border-radius:12px;line-height:1.95;font-size:clamp(13px,.5vw+9px,17px);color:#ddd}
+.an-label{display:inline-block;font-size:clamp(10px,.35vw+8px,13px);color:#ff69b4;border:1px solid rgba(255,20,147,.5);padding:2px 10px;border-radius:10px;margin-bottom:10px}
+/* ---------- 有趣事件簿 ---------- */
+.anec-box{background:rgba(255,255,255,.04);border:1px solid rgba(255,20,147,.25);border-radius:12px;padding:18px}
+.anec-head{font-size:clamp(14px,.55vw+10px,19px);color:#ff69b4;letter-spacing:2px;margin-bottom:8px;font-weight:bold}
+.anec-item{padding:14px 0;border-bottom:1px dashed rgba(255,255,255,.12)}
+.anec-item:last-child{border-bottom:none;padding-bottom:0}
+.anec-title{font-size:clamp(13px,.5vw+9px,17px);color:#ffd7ea;margin-bottom:8px;font-weight:bold;line-height:1.5}
+.anec-line{font-size:clamp(12px,.45vw+9px,16px);line-height:1.95;color:#cfc6d6;margin-bottom:4px}
+.anec-line b{color:#ff9ecb;font-weight:normal;margin-right:6px}
+/* ---------- 桌面端放大适配 ---------- */
+@media (min-width:820px){
+  .page{max-width:1180px;margin:0 auto;padding:40px 36px}
+  .hero-row{gap:26px}
+  .question-title{font-size:clamp(20px,1vw+12px,26px)}
+  .option-card{font-size:clamp(15px,.5vw+11px,18px);padding:18px}
+  .action-btn{font-size:17px;padding:18px}
+  .tag{font-size:clamp(12px,.4vw+9px,15px)}
+}
+@media (max-width:760px){
+  .hero-row{grid-template-columns:1fr;grid-template-areas:"portrait" "radar" "analysis" "quote" "anec";gap:14px}
+  .ga-portrait{max-width:290px;width:100%;margin:0 auto}
+}
 .tags{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:24px}
 .tag{background:rgba(255,255,255,.1);padding:6px 14px;border-radius:20px;font-size:13px}
 .action-btn{width:100%;padding:16px;border-radius:30px;border:none;font-size:16px;cursor:pointer;margin-bottom:12px}
@@ -116,20 +138,21 @@ body{background:#120414;color:#fff;font-family:-apple-system,"PingFang SC","Micr
             <div class="char-sub" id="charSub">DIMENSION PERSONA</div>
             <div class="char-info" id="charInfo"></div> 
             <div class="hero-row">
-                <div class="hero-left">
+                <div class="ga-portrait">
                     <div class="portrait-card">
                         <img id="charPortrait" alt="人物肖像" onerror="this.style.display='none';document.getElementById('portraitFallback').style.display='flex';">
                         <div class="portrait-fallback" id="portraitFallback"><span id="portraitName">—</span></div>
                     </div>
-                    <div class="quote-card" id="quoteBox"></div>
                 </div>
-                <div class="hero-right">
+                <div class="ga-quote quote-card" id="quoteBox"></div>
+                <div class="ga-radar">
                     <div class="chart-box"> 
                         <canvas id="radarChart"></canvas> 
                         <div class="chart-fallback" id="chartFallback">图表加载失败，请查看下方分数</div> 
                     </div> 
-                    <div class="analysis-box" id="descBox"></div>
                 </div>
+                <div class="ga-analysis analysis-box" id="descBox"></div>
+                <div class="ga-anec anec-box" id="anecBox"></div>
             </div>
             <div class="works-box" id="worksBox"></div> 
             <div class="tags" id="tagBox"></div>
@@ -433,27 +456,89 @@ var detailQuestions = [];
 
 var personas = [
   /* ============ 国内 10 位 ============ */
-  {name:"鲁迅",img:"img/luxun.jpg",title:"文学家 · 思想家",period:"1881–1936",nation:"中国",sub:"高批判 · 高逻辑 · 高抽象",vec:{logic:85,jump:50,clarity:45,structure:55,critical:95,dialectical:70,agility:75,abstract:80},works:"《狂人日记》《阿Q正传》《呐喊》《彷徨》",quote:"其实地上本没有路，走的人多了，也便成了路。",quoteFrom:"《故乡》",desc:"中国现代文学奠基人。以杂文和小说剖析国民性与社会痼疾，文字冷峻犀利、逻辑严密、入木三分。《狂人日记》是中国第一篇现代白话小说。"},
-  {name:"冰心",img:"img/bingxin.jpg",title:"作家 · 诗人",period:"1900–1999",nation:"中国",sub:"高清晰 · 高温度 · 低批判",vec:{logic:60,jump:30,clarity:92,structure:50,critical:20,dialectical:45,agility:35,abstract:85},works:"《繁星》《春水》《寄小读者》《小桔灯》",quote:"成功的花，人们只惊羡她现时的明艳！然而当初她的芽儿，浸透了奋斗的泪泉。",quoteFrom:"《繁星》",desc:"以清新隽永的文笔著称，倡导「爱的哲学」。文字明白如话、温柔细腻，善于把抽象情感化为具体意象，温暖了一代代读者。"},
-  {name:"老舍",img:"img/laoshe.jpg",title:"作家 · 人民艺术家",period:"1899–1966",nation:"中国",sub:"高清晰 · 高温度 · 幽默",vec:{logic:65,jump:55,clarity:90,structure:55,critical:50,dialectical:50,agility:65,abstract:80},works:"《骆驼祥子》《四世同堂》《茶馆》",quote:"人若是看透了自己，便不会小看别人。",quoteFrom:"《骆驼祥子》",desc:"京味文学大师，语言幽默通俗、市井气息浓厚。善于把深刻的社会观察藏在平实风趣的表达里，被誉为「人民艺术家」。"},
-  {name:"沈从文",img:"img/shencongwen.jpg",title:"作家 · 文物学家",period:"1902–1988",nation:"中国",sub:"高具象 · 高抒情 · 低批判",vec:{logic:50,jump:45,clarity:80,structure:45,critical:25,dialectical:40,agility:30,abstract:70},works:"《边城》《长河》《湘行散记》",quote:"我行过许多地方的桥，看过许多次数的云，喝过许多种类的酒，却只爱过一个正当最好年龄的人。",quoteFrom:"《湘行散记》",desc:"以田园牧歌式的笔触描绘湘西风土人情，文字清澈纯净、意境优美。晚年转向文物研究，是横跨文学与学术的通才。"},
-  {name:"钱钟书",img:"img/qianzhongshu.jpg",title:"作家 · 学者",period:"1910–1998",nation:"中国",sub:"高逻辑 · 高跳跃 · 高敏捷",vec:{logic:85,jump:80,clarity:55,structure:60,critical:80,dialectical:65,agility:80,abstract:85},works:"《围城》《管锥编》《谈艺录》",quote:"婚姻是一座围城，城外的人想进去，城里的人想出来。",quoteFrom:"《围城》",desc:"学贯中西，以机智幽默与博学著称。《围城》妙喻连珠、讽刺入骨，展现了对人情世故的深刻洞察与超凡的语言才华。"},
-  {name:"张爱玲",img:"img/zhangailing.jpg",title:"作家",period:"1920–1995",nation:"中国",sub:"高抽象 · 高批判 · 高跳跃",vec:{logic:60,jump:75,clarity:55,structure:55,critical:80,dialectical:50,agility:60,abstract:85},works:"《倾城之恋》《金锁记》《红玫瑰与白玫瑰》",quote:"于千万人之中遇见你所要遇见的人，于千万年之中，时间的无涯的荒野里，没有早一步，也没有晚一步。",quoteFrom:"《爱》",desc:"以苍凉笔调写尽都市男女的爱恨，意象精警、比喻奇崛，对人性与世态洞察入微。语言华丽又克制，被称为「最会讲故事的人」。"},
-  {name:"杨振宁",img:"img/yangzhenning.jpg",title:"物理学家",period:"1922–",nation:"中国（美籍）",sub:"高逻辑 · 高抽象 · 高结构化",vec:{logic:95,jump:60,clarity:75,structure:80,critical:70,dialectical:55,agility:50,abstract:90},works:"宇称不守恒（诺贝尔奖）· 杨-米尔斯规范场论",quote:"宁拙毋巧，宁朴毋华。",quoteFrom:"治学格言",desc:"诺贝尔物理学奖得主。以深邃的物理直觉与严谨的逻辑，提出宇称不守恒与规范场论，深刻改变了现代物理学的面貌。"},
-  {name:"钱学森",img:"img/qianxuesen.jpg",title:"科学家 · 系统工程学家",period:"1911–2009",nation:"中国",sub:"高逻辑 · 高结构化 · 高抽象",vec:{logic:95,jump:45,clarity:75,structure:92,critical:65,dialectical:55,agility:45,abstract:80},works:"《工程控制论》· 中国航天与导弹事业奠基",quote:"我的事业在中国，我的成就在中国，我的归宿在中国。",quoteFrom:"归国感言",desc:"「中国航天之父」。以严密的系统工程思维统领复杂工程，把抽象理论转化为国之重器，是理论与实践结合的典范。"},
-  {name:"齐白石",img:"img/qibaishi.jpg",title:"国画大师",period:"1864–1957",nation:"中国",sub:"高抽象 · 高清晰 · 化繁为简",vec:{logic:45,jump:70,clarity:75,structure:40,critical:20,dialectical:35,agility:50,abstract:95},works:"《虾》《蛙声十里出山泉》",quote:"作画妙在似与不似之间，太似为媚俗，不似为欺世。",quoteFrom:"画论",desc:"以「妙在似与不似之间」著称，寥寥数笔即传神。把繁复的自然万物化繁为简，开创了质朴天真的大写意画风。"},
-  {name:"梅兰芳",img:"img/meilanfang.jpg",title:"京剧表演艺术家",period:"1894–1961",nation:"中国",sub:"高敏捷 · 高抽象 · 圆融",vec:{logic:55,jump:50,clarity:70,structure:55,critical:30,dialectical:65,agility:90,abstract:80},works:"《贵妃醉酒》《霸王别姬》《宇宙锋》",quote:"我是个拙笨的学艺者，没有充分的天才，全凭苦学。",quoteFrom:"自述",desc:"京剧「四大名旦」之首，创「梅派」艺术。以圆融典雅的表演和超强的舞台应变能力，把写意的京剧艺术推向世界。"},
+  {name:"鲁迅",imgs:["img/luxun-s1.jpg","img/luxun-s2.jpg","img/luxun-s3.jpg"],title:"文学家 · 思想家",period:"1881–1936",nation:"中国",sub:"高批判 · 高逻辑 · 高抽象",vec:{logic:85,jump:50,clarity:45,structure:55,critical:95,dialectical:70,agility:75,abstract:80},works:"《狂人日记》《阿Q正传》《呐喊》《彷徨》",quote:"其实地上本没有路，走的人多了，也便成了路。",quoteFrom:"《故乡》",desc:"中国现代文学奠基人。以杂文和小说剖析国民性与社会痼疾，文字冷峻犀利、逻辑严密、入木三分。《狂人日记》是中国第一篇现代白话小说。",anecdotes:[
+    {t:"与郭沫若的「才子+流氓」之争",c:"1928年，创造社、太阳社提倡「革命文学」，把鲁迅列为批判对象，称他为「封建余孽」。",p:"鲁迅写《上海文艺之一瞥》等文反击，把这类革命文学家形容为「才子+流氓」；郭沫若则回敬他是「二重性的反革命」。",r:"笔战持续数年，直到左翼作家联盟成立，双方才握手，鲁迅被推为左联旗帜。"},
+    {t:"与梁实秋的「阶级性」论战",c:"1927年起，梁实秋撰文主张文学写永恒人性，反对把文学当作阶级斗争工具。",p:"鲁迅写下《「丧家的」「资本家的乏走狗」》等文逐条反驳，语锋极辣。",r:"这场论战成为现代文学史上最著名的论争之一，两人终身未和解。"},
+    {t:"劝青年少读古书",c:"1933年，施蛰存向青年推荐《庄子》《文选》，主张读古书修身。",p:"鲁迅发表《重三感旧》等文，认为民族危亡之际劝青年钻故纸堆是误导。",r:"双方数度往还，形成「《庄子》《文选》之争」，鲁迅的立场影响了当时大批青年。"}
+  ]},
+  {name:"冰心",imgs:["img/bingxin-s1.jpg","img/bingxin-s2.jpg","img/bingxin-s3.jpg"],title:"作家 · 诗人",period:"1900–1999",nation:"中国",sub:"高清晰 · 高温度 · 低批判",vec:{logic:60,jump:30,clarity:92,structure:50,critical:20,dialectical:45,agility:35,abstract:85},works:"《繁星》《春水》《寄小读者》《小桔灯》",quote:"成功的花，人们只惊羡她现时的明艳！然而当初她的芽儿，浸透了奋斗的泪泉。",quoteFrom:"《繁星》",desc:"以清新隽永的文笔著称，倡导「爱的哲学」。文字明白如话、温柔细腻，善于把抽象情感化为具体意象，温暖了一代代读者。",anecdotes:[
+    {t:"《我们太太的客厅》与那坛山西醋",c:"1930年代，林徽因家的文化沙龙极盛，徐志摩、金岳霖等常聚。",p:"冰心1933年发表小说《我们太太的客厅》，被普遍认为影射林徽因。",r:"据传林徽因从山西考察归来，托人送冰心一坛老陈醋暗讽「吃醋」，两人此后疏远。"},
+    {t:"被苏青、张爱玲公开「点评」",c:"1940年代上海，苏青撰文谈女作家，说到冰心。",p:"苏青称看了冰心的照片后大失所望；张爱玲在《我看苏青》里也附和，说不愿拿冰心与自己相比。",r:"这番言论流传甚广，冰心本人始终未公开回应。"}
+  ]},
+  {name:"老舍",imgs:["img/laoshe-s1.jpg","img/laoshe-s2.jpg"],title:"作家 · 人民艺术家",period:"1899–1966",nation:"中国",sub:"高清晰 · 高温度 · 幽默",vec:{logic:65,jump:55,clarity:90,structure:55,critical:50,dialectical:50,agility:65,abstract:80},works:"《骆驼祥子》《四世同堂》《茶馆》",quote:"人若是看透了自己，便不会小看别人。",quoteFrom:"《骆驼祥子》",desc:"京味文学大师，语言幽默通俗、市井气息浓厚。善于把深刻的社会观察藏在平实风趣的表达里，被誉为「人民艺术家」。",anecdotes:[
+    {t:"英译本把《骆驼祥子》改成大团圆",c:"1945年，美国译者伊文·金（Evan King）翻译《骆驼祥子》。",p:"他把祥子的悲惨结局改写成与小福子团圆，以迎合美国读者口味。",r:"老舍极为愤怒，另找译者重译，并公开声明该英文版未经授权、歪曲原意。"},
+    {t:"从「提倡幽默」到反思幽默",c:"1930年代，林语堂办《论语》提倡幽默小品，老舍是主要撰稿人之一。",p:"老舍写了不少幽默短文，但逐渐觉得国难当头时幽默容易流于油滑。",r:"他后来转向《骆驼祥子》这类沉重写实，公开表示幽默不能脱离现实苦难。"}
+  ]},
+  {name:"沈从文",imgs:["img/shencongwen-s1.jpg","img/shencongwen-s2.jpg"],title:"作家 · 文物学家",period:"1902–1988",nation:"中国",sub:"高具象 · 高抒情 · 低批判",vec:{logic:50,jump:45,clarity:80,structure:45,critical:25,dialectical:40,agility:30,abstract:70},works:"《边城》《长河》《湘行散记》",quote:"我行过许多地方的桥，看过许多次数的云，喝过许多种类的酒，却只爱过一个正当最好年龄的人。",quoteFrom:"《湘行散记》",desc:"以田园牧歌式的笔触描绘湘西风土人情，文字清澈纯净、意境优美。晚年转向文物研究，是横跨文学与学术的通才。",anecdotes:[
+    {t:"被郭沫若点名「桃红色作家」",c:"1948年，郭沫若在香港《大众文艺丛刊》发表《斥反动文艺》。",p:"文中把沈从文列为「桃红色」作家，指其作品脱离政治、沉迷趣味。",r:"沈从文深受打击，此后基本停止小说创作，转行文物研究，成就了《中国古代服饰研究》。"},
+    {t:"与丁玲从挚友到决裂",c:"1920年代，沈从文、胡也频、丁玲三人是患难之交，同住北京、上海。",p:"1931年胡也频遇害后，三人关系逐渐生变；晚年丁玲读到沈从文《记丁玲》，认为其中多有失实与轻慢。",r:"丁玲公开撰文批评，两位老友至死未能和解。"}
+  ]},
+  {name:"钱钟书",imgs:["img/qianzhongshu-s1.jpg","img/qianzhongshu-s2.jpg"],title:"作家 · 学者",period:"1910–1998",nation:"中国",sub:"高逻辑 · 高跳跃 · 高敏捷",vec:{logic:85,jump:80,clarity:55,structure:60,critical:80,dialectical:65,agility:80,abstract:85},works:"《围城》《管锥编》《谈艺录》",quote:"婚姻是一座围城，城外的人想进去，城里的人想出来。",quoteFrom:"《围城》",desc:"学贯中西，以机智幽默与博学著称。《围城》妙喻连珠、讽刺入骨，展现了对人情世故的深刻洞察与超凡的语言才华。",anecdotes:[
+    {t:"「吃鸡蛋不必认识母鸡」",c:"《围城》爆红后，媒体与读者纷纷求见钱钟书本人。",p:"一位英国女士打电话求见，他在电话里婉拒，说：",r:"「假如你吃了个鸡蛋觉得不错，何必认识那下蛋的母鸡呢？」此言流传至今，成了他谢绝社交的名言。"},
+    {t:"《吴宓日记》出版风波",c:"吴宓是钱钟书在清华的老师，对他极为赏识。",p:"1990年代吴宓日记准备出版，钱钟书与杨绛认为其中涉及私人隐私，要求删改相关段落。",r:"此事引发学界争议，有人认为钱钟书过于在意自身形象。"}
+  ]},
+  {name:"张爱玲",imgs:["img/zhangailing-s1.jpg","img/zhangailing-s2.jpg"],title:"作家",period:"1920–1995",nation:"中国",sub:"高抽象 · 高批判 · 高跳跃",vec:{logic:60,jump:75,clarity:55,structure:55,critical:80,dialectical:50,agility:60,abstract:85},works:"《倾城之恋》《金锁记》《红玫瑰与白玫瑰》",quote:"于千万人之中遇见你所要遇见的人，于千万年之中，时间的无涯的荒野里，没有早一步，也没有晚一步。",quoteFrom:"《爱》",desc:"以苍凉笔调写尽都市男女的爱恨，意象精警、比喻奇崛，对人性与世态洞察入微。语言华丽又克制，被称为「最会讲故事的人」。",anecdotes:[
+    {t:"傅雷化名批评，她写文回应",c:"1944年，傅雷以笔名「迅雨」发表《论张爱玲的小说》，盛赞其才华，也批评《连环套》松散。",p:"张爱玲随后写下《自己的文章》，说明自己的文学主张，不认同用「主题正确」评判小说。",r:"这场「批评—回应」成为现代文学批评史上的经典对话。"},
+    {t:"与胡兰成：一纸婚书与决裂",c:"1944年，张爱玲与胡兰成结婚，婚书上写「愿使岁月静好，现世安稳」。",p:"婚后胡兰成先后与多名女子纠缠，1947年张爱玲寄去诀别信并附上30万元稿费。",r:"她此后再未与他见面，这段感情成为她作品苍凉底色的来源之一。"}
+  ]},
+  {name:"杨振宁",imgs:["img/yangzhenning-s1.jpg","img/yangzhenning-s2.jpg","img/yangzhenning-s3.jpg"],title:"物理学家",period:"1922–",nation:"中国（美籍）",sub:"高逻辑 · 高抽象 · 高结构化",vec:{logic:95,jump:60,clarity:75,structure:80,critical:70,dialectical:55,agility:50,abstract:90},works:"宇称不守恒（诺贝尔奖）· 杨-米尔斯规范场论",quote:"宁拙毋巧，宁朴毋华。",quoteFrom:"治学格言",desc:"诺贝尔物理学奖得主。以深邃的物理直觉与严谨的逻辑，提出宇称不守恒与规范场论，深刻改变了现代物理学的面貌。",anecdotes:[
+    {t:"与李政道：从并肩到决裂",c:"1956年，两人共同提出「宇称不守恒」，1957年同获诺贝尔物理学奖。",p:"此后围绕谁先提出构想、论文署名次序（按字母还是按贡献）产生分歧，争执不断升级。",r:"1962年两人彻底断交，此后数十年各自陈述，成为科学史上最著名的合作破裂。"},
+    {t:"与爱因斯坦的一面之缘",c:"1952年，杨振宁与李政道在普林斯顿高等研究院工作。",p:"爱因斯坦邀请两人到办公室长谈，谈的是统计力学问题。",r:"杨振宁后来说那次谈话他没听懂多少，却记了一辈子，也遗憾当年没留下合影。"},
+    {t:"父亲至死未原谅他入美籍",c:"1964年，杨振宁加入美国国籍。",p:"他的父亲杨武之是数学家，曾三次赴美劝他回国，得知此事后极为痛苦。",r:"杨振宁晚年回忆，父亲直到去世都没有原谅他；2015年他放弃美国国籍，恢复中国籍。"}
+  ]},
+  {name:"钱学森",imgs:["img/qianxuesen-s1.jpg","img/qianxuesen-s2.jpg"],title:"科学家 · 系统工程学家",period:"1911–2009",nation:"中国",sub:"高逻辑 · 高结构化 · 高抽象",vec:{logic:95,jump:45,clarity:75,structure:92,critical:65,dialectical:55,agility:45,abstract:80},works:"《工程控制论》· 中国航天与导弹事业奠基",quote:"我的事业在中国，我的成就在中国，我的归宿在中国。",quoteFrom:"归国感言",desc:"「中国航天之父」。以严密的系统工程思维统领复杂工程，把抽象理论转化为国之重器，是理论与实践结合的典范。",anecdotes:[
+    {t:"被软禁五年，以战俘交换回国",c:"1950年，钱学森准备回国，美国海军次长金布尔称「他抵得上三到五个师」，随即吊销其涉密许可。",p:"他被拘留、保释，随后被限制活动长达五年，行踪受监视。",r:"1955年经中美谈判，以释放朝鲜战争美军战俘为交换，他携家人归国。"},
+    {t:"「卡门—钱学森公式」",c:"1940年代，钱学森在加州理工师从空气动力学大师冯·卡门。",p:"师生二人合作研究高速空气动力学，共同提出著名的「卡门—钱学森」压力分布公式。",r:"该公式成为早期喷气与火箭设计的基础，也让三十多岁的钱学森跻身一流学者。"}
+  ]},
+  {name:"齐白石",imgs:["img/qibaishi-s1.jpg","img/qibaishi-s2.jpg"],title:"国画大师",period:"1864–1957",nation:"中国",sub:"高抽象 · 高清晰 · 化繁为简",vec:{logic:45,jump:70,clarity:75,structure:40,critical:20,dialectical:35,agility:50,abstract:95},works:"《虾》《蛙声十里出山泉》",quote:"作画妙在似与不似之间，太似为媚俗，不似为欺世。",quoteFrom:"画论",desc:"以「妙在似与不似之间」著称，寥寥数笔即传神。把繁复的自然万物化繁为简，开创了质朴天真的大写意画风。",anecdotes:[
+    {t:"五十七岁「衰年变法」",c:"齐白石早年画风近八大山人，冷逸清雅，却在北京卖不动画。",p:"好友陈师曾劝他自创一格，他闭门十年改画风，转向红花墨叶的大写意。",r:"变法成功后声名大噪，他自述「从此决定大变」，终成一代宗师。"},
+    {t:"明码标价的《润格》",c:"齐白石卖画不喜讨价还价、赊账和应酬。",p:"他在门上贴出《润格》：「卖画不论交情，君子有耻，请照润格出钱」，还注明不赊账、不还价。",r:"这份「丑话说在前头」的告示成了画坛趣谈，也让他免于人情纠缠。"}
+  ]},
+  {name:"梅兰芳",imgs:["img/meilanfang-s1.jpg","img/meilanfang-s2.jpg"],title:"京剧表演艺术家",period:"1894–1961",nation:"中国",sub:"高敏捷 · 高抽象 · 圆融",vec:{logic:55,jump:50,clarity:70,structure:55,critical:30,dialectical:65,agility:90,abstract:80},works:"《贵妃醉酒》《霸王别姬》《宇宙锋》",quote:"我是个拙笨的学艺者，没有充分的天才，全凭苦学。",quoteFrom:"自述",desc:"京剧「四大名旦」之首，创「梅派」艺术。以圆融典雅的表演和超强的舞台应变能力，把写意的京剧艺术推向世界。",anecdotes:[
+    {t:"蓄须明志，八年不登台",c:"1937年日军占领上海后，多次逼梅兰芳演出。",p:"他先避居香港，香港沦陷后蓄起胡须表明不再登台，为拒演甚至多次注射伤寒疫苗致高烧。",r:"抗战八年间他基本息影，1945年胜利后才剃须重返舞台。"},
+    {t:"访美与卓别林",c:"1930年，梅兰芳率团赴美国演出，是京剧首次大规模走向西方。",p:"他在洛杉矶结识卓别林，两人互相欣赏，卓别林说京剧的写意表演与默片有相通之处。",r:"此行让京剧进入西方视野，也奠定了梅兰芳的国际声誉。"}
+  ]},
   /* ============ 国外 10 位 ============ */
-  {name:"泰戈尔",img:"img/tagore.jpg",title:"诗人 · 文学家",period:"1861–1941",nation:"印度",sub:"高辩证 · 高抽象 · 高清晰",vec:{logic:60,jump:75,clarity:80,structure:45,critical:40,dialectical:80,agility:50,abstract:85},works:"《吉檀迦利》《飞鸟集》《新月集》",quote:"生如夏花之绚烂，死如秋叶之静美。",quoteFrom:"《飞鸟集》",desc:"亚洲首位诺贝尔文学奖得主。以清新诗意的语言探讨爱、自然与信仰，在东西方思想间架起桥梁，哲思与温情兼备。"},
-  {name:"安徒生",img:"img/andersen.jpg",title:"童话作家",period:"1805–1875",nation:"丹麦",sub:"高跳跃 · 高清晰 · 高想象力",vec:{logic:50,jump:90,clarity:85,structure:50,critical:30,dialectical:45,agility:45,abstract:80},works:"《海的女儿》《丑小鸭》《卖火柴的小女孩》",quote:"仅仅活着是不够的，还需要有阳光、自由，和一点花的芬芳。",quoteFrom:"《丑小鸭》",desc:"以无与伦比的想象力把平凡的世间悲欢写成永恒童话，语言纯净、寓意深刻，孩子读得懂，大人读得透。"},
-  {name:"海明威",img:"img/hemingway.jpg",title:"作家",period:"1899–1961",nation:"美国",sub:"高清晰 · 极简 · 硬朗",vec:{logic:55,jump:35,clarity:90,structure:55,critical:45,dialectical:40,agility:60,abstract:65},works:"《老人与海》《永别了，武器》（诺贝尔文学奖）",quote:"一个人可以被毁灭，但不能被打败。",quoteFrom:"《老人与海》",desc:"以「冰山理论」著称，用极简的文字承载深厚情感。文风硬朗简洁，塑造了硬汉形象，对现代小说影响深远。"},
-  {name:"卡夫卡",img:"img/kafka.jpg",title:"作家",period:"1883–1924",nation:"奥匈帝国（捷克）",sub:"高抽象 · 高跳跃 · 高批判",vec:{logic:50,jump:88,clarity:40,structure:50,critical:80,dialectical:55,agility:35,abstract:92},works:"《变形记》《城堡》《审判》",quote:"一只笼子在寻找一只鸟。",quoteFrom:"《箴言》",desc:"以荒诞的想象揭示现代人的异化与孤独，文字阴郁、隐喻深刻。生前默默无闻，死后被尊为现代主义文学先驱。"},
-  {name:"托尔斯泰",img:"img/tolstoy.jpg",title:"作家",period:"1828–1910",nation:"俄国",sub:"高结构化 · 高辩证 · 宏大",vec:{logic:70,jump:45,clarity:75,structure:88,critical:70,dialectical:80,agility:35,abstract:60},works:"《战争与和平》《安娜·卡列尼娜》《复活》",quote:"幸福的家庭都是相似的，不幸的家庭各有各的不幸。",quoteFrom:"《安娜·卡列尼娜》",desc:"以史诗般的宏大结构刻画时代与人性的全貌，对道德、信仰与社会问题进行深刻的辩证思考，被尊为文学巨匠。"},
-  {name:"加缪",img:"img/camus.jpg",title:"作家 · 哲学家",period:"1913–1960",nation:"法国",sub:"高批判 · 高辩证 · 哲思",vec:{logic:70,jump:55,clarity:70,structure:55,critical:85,dialectical:82,agility:50,abstract:80},works:"《局外人》《鼠疫》《西西弗神话》（诺贝尔文学奖）",quote:"在冬天的正中心，我终于发现在我心里有一个不可战胜的夏天。",quoteFrom:"《重返蒂巴萨》",desc:"存在主义文学代表，探讨「荒谬」与反抗。文字简洁有力、思想深邃，在绝望中寻求人的尊严与意义。"},
-  {name:"爱因斯坦",img:"img/einstein.jpg",title:"物理学家",period:"1879–1955",nation:"德国（美籍）",sub:"高抽象 · 高逻辑 · 高跳跃",vec:{logic:92,jump:90,clarity:70,structure:65,critical:75,dialectical:55,agility:50,abstract:95},works:"相对论 · 光电效应（诺贝尔奖）",quote:"想象力比知识更重要，因为知识是有限的。",quoteFrom:"演讲",desc:"以惊人的想象力与严谨逻辑重塑了时空观念。他相信「想象力比知识更重要」，是抽象思维与化繁为简的巅峰代表。"},
-  {name:"达尔文",img:"img/darwin.jpg",title:"博物学家 · 生物学家",period:"1809–1882",nation:"英国",sub:"高逻辑 · 高结构化 · 重证据",vec:{logic:90,jump:40,clarity:70,structure:80,critical:75,dialectical:50,agility:30,abstract:70},works:"《物种起源》",quote:"能够生存下来的不是最强壮的物种，也不是最聪明的，而是最能适应变化的。",quoteFrom:"《物种起源》",desc:"以数十年细致观察与严谨归纳提出进化论，用海量证据支撑结论，颠覆了人类对生命起源的认知，是科学理性的典范。"},
-  {name:"梵高",img:"img/vangogh.jpg",title:"画家",period:"1853–1890",nation:"荷兰",sub:"高跳跃 · 高抽象 · 激情",vec:{logic:35,jump:88,clarity:45,structure:30,critical:25,dialectical:40,agility:50,abstract:85},works:"《向日葵》《星月夜》《自画像》",quote:"我梦见了画，然后画下了梦。",quoteFrom:"书信",desc:"以炽热的情感和狂放的笔触，把内心的激情化作旋转的星空与燃烧的向日葵。生前潦倒，死后被誉为表现主义先驱。"},
-  {name:"毕加索",img:"img/picasso.jpg",title:"画家 · 雕塑家",period:"1881–1973",nation:"西班牙",sub:"高跳跃 · 高抽象 · 创新",vec:{logic:55,jump:90,clarity:45,structure:50,critical:65,dialectical:55,agility:75,abstract:92},works:"《格尔尼卡》《亚威农少女》",quote:"我用一生去学习像孩子那样画画。",quoteFrom:"自述",desc:"开创立体主义，把物象拆解重组，彻底颠覆传统透视。一生风格多变、创造力惊人，是20世纪最具影响力的艺术家。"}
+  {name:"泰戈尔",imgs:["img/tagore-s1.jpg","img/tagore-s2.jpg"],title:"诗人 · 文学家",period:"1861–1941",nation:"印度",sub:"高辩证 · 高抽象 · 高清晰",vec:{logic:60,jump:75,clarity:80,structure:45,critical:40,dialectical:80,agility:50,abstract:85},works:"《吉檀迦利》《飞鸟集》《新月集》",quote:"生如夏花之绚烂，死如秋叶之静美。",quoteFrom:"《飞鸟集》",desc:"亚洲首位诺贝尔文学奖得主。以清新诗意的语言探讨爱、自然与信仰，在东西方思想间架起桥梁，哲思与温情兼备。",anecdotes:[
+    {t:"1924年访华的两极评价",c:"1924年，泰戈尔应徐志摩、梁启超之邀访华，林徽因参与接待翻译。",p:"他在各地演讲东方精神，受到文化界热烈欢迎；陈独秀、郭沫若等则批评他宣扬玄学、回避现实。",r:"访华之行褒贬不一，但推动了中印文化交流，徐志摩与他结为挚友。"},
+    {t:"与甘地的分歧",c:"1920年代，甘地发动不合作运动，号召焚烧英国布、抵制洋货。",p:"泰戈尔公开反对焚布，认为用贫穷与愚昧对抗并非真正的非暴力。",r:"两人多次通信辩论，泰戈尔称「焚烧布匹不能拯救印度」，甘地则坚持自己的道路。"}
+  ]},
+  {name:"安徒生",imgs:["img/andersen-s1.jpg","img/andersen-s2.jpg"],title:"童话作家",period:"1805–1875",nation:"丹麦",sub:"高跳跃 · 高清晰 · 高想象力",vec:{logic:50,jump:90,clarity:85,structure:50,critical:30,dialectical:45,agility:45,abstract:80},works:"《海的女儿》《丑小鸭》《卖火柴的小女孩》",quote:"仅仅活着是不够的，还需要有阳光、自由，和一点花的芬芳。",quoteFrom:"《丑小鸭》",desc:"以无与伦比的想象力把平凡的世间悲欢写成永恒童话，语言纯净、寓意深刻，孩子读得懂，大人读得透。",anecdotes:[
+    {t:"在狄更斯家赖了五周",c:"1857年，安徒生到英国，拜访他仰慕已久的狄更斯。",p:"原定小住两周，他却住了五周还不想走，狄更斯一家逐渐不堪其扰。",r:"狄更斯后来在信里抱怨这次访问「令人痛苦」，两人此后再未见面。"},
+    {t:"一生未娶的单恋",c:"安徒生年轻时爱上友人里玻格（Riborg Voigt）。",p:"里玻格后来嫁给别人，安徒生终身未娶。",r:"据传他去世时，胸前还藏着里玻格的一封信；这段无果的感情被视为《海的女儿》孤独感的来源。"}
+  ]},
+  {name:"海明威",imgs:["img/hemingway-s1.jpg","img/hemingway-s2.jpg"],title:"作家",period:"1899–1961",nation:"美国",sub:"高清晰 · 极简 · 硬朗",vec:{logic:55,jump:35,clarity:90,structure:55,critical:45,dialectical:40,agility:60,abstract:65},works:"《老人与海》《永别了，武器》（诺贝尔文学奖）",quote:"一个人可以被毁灭，但不能被打败。",quoteFrom:"《老人与海》",desc:"以「冰山理论」著称，用极简的文字承载深厚情感。文风硬朗简洁，塑造了硬汉形象，对现代小说影响深远。",anecdotes:[
+    {t:"与福克纳的隔空互怼",c:"1947年，福克纳在课堂上说海明威「缺乏勇气，从不敢冒险」。",p:"话传到海明威耳中，他托人传话，还写信给福克纳，强调自己二战中随军登陆、负伤的经历。",r:"福克纳回信道歉，说只是课堂上的夸张说法；两人互相暗中较劲了一辈子。"},
+    {t:"与菲茨杰拉德：捧他，也损他",c:"1925年，海明威读完《了不起的盖茨比》，力赞菲茨杰拉德的才华。",p:"但他对菲茨杰拉德被妻子泽尔达拖入酗酒与挥霍极为不满，多次当面指责。",r:"海明威在遗作《流动的盛宴》里把菲茨杰拉德写成被毁掉的天才，此书出版后引发争议。"}
+  ]},
+  {name:"卡夫卡",imgs:["img/kafka-s1.jpg","img/kafka-s2.jpg"],title:"作家",period:"1883–1924",nation:"奥匈帝国（捷克）",sub:"高抽象 · 高跳跃 · 高批判",vec:{logic:50,jump:88,clarity:40,structure:50,critical:80,dialectical:55,agility:35,abstract:92},works:"《变形记》《城堡》《审判》",quote:"一只笼子在寻找一只鸟。",quoteFrom:"《箴言》",desc:"以荒诞的想象揭示现代人的异化与孤独，文字阴郁、隐喻深刻。生前默默无闻，死后被尊为现代主义文学先驱。",anecdotes:[
+    {t:"让朋友烧掉所有手稿",c:"1924年卡夫卡病逝前，给好友布罗德留下遗嘱。",p:"他要求把全部日记、手稿、信件「毫无例外地烧掉」。",r:"布罗德违背遗嘱，整理出版了《审判》《城堡》《美国》，卡夫卡因此成为现代主义文学奠基人。"},
+    {t:"《致父亲的信》",c:"1919年，36岁的卡夫卡写下长信，控诉父亲从小对他的压制。",p:"信中细数父亲的强势、嘲讽与期望如何让他一生自卑、恐惧。",r:"这封信最终没有寄出，父亲终生未读到；它后来成为理解卡夫卡作品的关键文本。"}
+  ]},
+  {name:"托尔斯泰",imgs:["img/tolstoy-s1.jpg","img/tolstoy-s2.jpg"],title:"作家",period:"1828–1910",nation:"俄国",sub:"高结构化 · 高辩证 · 宏大",vec:{logic:70,jump:45,clarity:75,structure:88,critical:70,dialectical:80,agility:35,abstract:60},works:"《战争与和平》《安娜·卡列尼娜》《复活》",quote:"幸福的家庭都是相似的，不幸的家庭各有各的不幸。",quoteFrom:"《安娜·卡列尼娜》",desc:"以史诗般的宏大结构刻画时代与人性的全貌，对道德、信仰与社会问题进行深刻的辩证思考，被尊为文学巨匠。",anecdotes:[
+    {t:"与屠格涅夫差点决斗",c:"1861年，托尔斯泰拜访屠格涅夫时，嘲讽对方为私生女行善是「做戏」。",p:"屠格涅夫勃然大怒，两人剑拔弩张，几乎决斗，随后断交。",r:"整整17年后，托尔斯泰主动写信致歉，两人才重归于好。"},
+    {t:"82岁离家出走",c:"晚年托尔斯泰与妻子因财产、版权和生活方式激烈冲突。",p:"1910年10月，82岁的他在深夜离家出走，只带少量衣物。",r:"几天后他病倒在阿斯塔波沃小火车站，在那儿去世，震动整个世界。"}
+  ]},
+  {name:"加缪",imgs:["img/camus-s1.jpg","img/camus-s2.jpg","img/camus-s3.jpg"],title:"作家 · 哲学家",period:"1913–1960",nation:"法国",sub:"高批判 · 高辩证 · 哲思",vec:{logic:70,jump:55,clarity:70,structure:55,critical:85,dialectical:82,agility:50,abstract:80},works:"《局外人》《鼠疫》《西西弗神话》（诺贝尔文学奖）",quote:"在冬天的正中心，我终于发现在我心里有一个不可战胜的夏天。",quoteFrom:"《重返蒂巴萨》",desc:"存在主义文学代表，探讨「荒谬」与反抗。文字简洁有力、思想深邃，在绝望中寻求人的尊严与意义。",anecdotes:[
+    {t:"与萨特因《反抗者》决裂",c:"1951年加缪出版《反抗者》，批评革命中的暴力与专制。",p:"萨特主编的《现代》杂志刊出猛烈批评文章，加缪撰文反击，两人公开互指。",r:"这场论战导致多年好友彻底决裂，成为战后法国思想界最著名的分手。"},
+    {t:"拒绝「存在主义者」标签",c:"二战前后，外界把加缪与萨特并列为存在主义代表。",p:"加缪多次公开澄清「我不是存在主义者」，他认为自己的出发点是「荒诞」而非「存在」。",r:"这一区分让他与萨特阵营保持距离，也让他后来更能独立批评左翼。"}
+  ]},
+  {name:"爱因斯坦",imgs:["img/einstein-s1.jpg","img/einstein-s2.jpg"],title:"物理学家",period:"1879–1955",nation:"德国（美籍）",sub:"高抽象 · 高逻辑 · 高跳跃",vec:{logic:92,jump:90,clarity:70,structure:65,critical:75,dialectical:55,agility:50,abstract:95},works:"相对论 · 光电效应（诺贝尔奖）",quote:"想象力比知识更重要，因为知识是有限的。",quoteFrom:"演讲",desc:"以惊人的想象力与严谨逻辑重塑了时空观念。他相信「想象力比知识更重要」，是抽象思维与化繁为简的巅峰代表。",anecdotes:[
+    {t:"「上帝不掷骰子」",c:"1927年索尔维会议上，玻尔提出量子力学的概率解释。",p:"爱因斯坦坚决反对，认为宇宙不该由随机决定，说出「上帝不掷骰子」。",r:"两人此后多次公开论战，爱因斯坦设计的诸多思想实验被玻尔逐一化解，但他至死不肯接受。"},
+    {t:"诺贝尔奖没给相对论",c:"1922年，爱因斯坦获诺贝尔物理学奖。",p:"评委会不敢为尚存争议的相对论授奖，只以「光电效应定律」为名义颁奖。",r:"爱因斯坦在领奖演说中却大谈相对论，等于当众「抗议」了这次评选。"}
+  ]},
+  {name:"达尔文",imgs:["img/darwin-s1.jpg","img/darwin-s2.jpg"],title:"博物学家 · 生物学家",period:"1809–1882",nation:"英国",sub:"高逻辑 · 高结构化 · 重证据",vec:{logic:90,jump:40,clarity:70,structure:80,critical:75,dialectical:50,agility:30,abstract:70},works:"《物种起源》",quote:"能够生存下来的不是最强壮的物种，也不是最聪明的，而是最能适应变化的。",quoteFrom:"《物种起源》",desc:"以数十年细致观察与严谨归纳提出进化论，用海量证据支撑结论，颠覆了人类对生命起源的认知，是科学理性的典范。",anecdotes:[
+    {t:"被华莱士「抢跑」",c:"1858年，达尔文收到华莱士从马来群岛寄来的论文，观点与他的进化论几乎一致。",p:"他惊慌失措，朋友赖尔与胡克安排两人论文在林奈学会联合宣读。",r:"次年《物种起源》抢先出版，达尔文凭借20年积累的证据成为进化论的代表人物。"},
+    {t:"1860年牛津论战",c:"《物种起源》出版后，学界激烈反对。",p:"1860年牛津辩论会上，威尔伯福斯主教讥讽赫胥黎：「你说人是猴子变的，那是从祖父还是祖母那边？」",r:"赫胥黎回击说宁愿认猴子做祖先，也不愿认一个用才华掩盖真理的人；此役让进化论广泛传播。"}
+  ]},
+  {name:"梵高",imgs:["img/vangogh-s1.jpg","img/vangogh-s2.jpg"],title:"画家",period:"1853–1890",nation:"荷兰",sub:"高跳跃 · 高抽象 · 激情",vec:{logic:35,jump:88,clarity:45,structure:30,critical:25,dialectical:40,agility:50,abstract:85},works:"《向日葵》《星月夜》《自画像》",quote:"我梦见了画，然后画下了梦。",quoteFrom:"书信",desc:"以炽热的情感和狂放的笔触，把内心的激情化作旋转的星空与燃烧的向日葵。生前潦倒，死后被誉为表现主义先驱。",anecdotes:[
+    {t:"与高更同住九周后割耳",c:"1888年，梵高邀请高更到法国阿尔勒的「黄房子」同住，梦想建艺术家共同体。",p:"两人画风与性格激烈冲突，争吵不断，梵高情绪崩溃。",r:"圣诞节前夜，梵高割下自己的一只耳朵，高更随即离开，此后再未相见。"},
+    {t:"生前几乎卖不出画",c:"梵高生前作品无人问津，生活全靠弟弟提奥接济。",p:"他一生只卖出极少数画作，还常被画商压价、嘲笑。",r:"他37岁自杀身亡；百年后《向日葵》《星月夜》成为天价名作，弟弟提奥的900多封书信记录了他全部的孤独与热爱。"}
+  ]},
+  {name:"毕加索",imgs:["img/picasso-s1.jpg","img/picasso-s2.jpg"],title:"画家 · 雕塑家",period:"1881–1973",nation:"西班牙",sub:"高跳跃 · 高抽象 · 创新",vec:{logic:55,jump:90,clarity:45,structure:50,critical:65,dialectical:55,agility:75,abstract:92},works:"《格尔尼卡》《亚威农少女》",quote:"我用一生去学习像孩子那样画画。",quoteFrom:"自述",desc:"开创立体主义，把物象拆解重组，彻底颠覆传统透视。一生风格多变、创造力惊人，是20世纪最具影响力的艺术家。",anecdotes:[
+    {t:"与马蒂斯：一生的对手与朋友",c:"1906年，马蒂斯把年轻的毕加索介绍给美国收藏家斯坦因姐妹。",p:"两人从此互相较劲，作品里常能看到对彼此的回应与挑战。",r:"他们既竞争又互相赠画，马蒂斯去世后，毕加索说「他留下的位置，没人能填」。"},
+    {t:"35天画出《格尔尼卡》",c:"1937年4月，纳粹轰炸西班牙小镇格尔尼卡，平民死伤惨重。",p:"毕加索在巴黎寓所闭门创作，用35天完成巨幅《格尔尼卡》。",r:"这幅画成为反战象征，毕加索说：「绘画不是用来装饰房间的，它是用来对抗敌人的武器。」"}
+  ]}
 ];
 
 /* ================================================================
@@ -558,6 +643,23 @@ function buildDimensionAnalysis(norm) {
   return s;
 }
 
+/* 渲染「有趣事件簿」：每位人物 1-3 条真实轶事 */
+function buildAnecdotes(persona) {
+  var list = persona.anecdotes || [];
+  if (!list.length) return "";
+  var html = '<div class="anec-head">有趣事件簿</div>';
+  for (var i = 0; i < list.length; i++) {
+    var a = list[i];
+    html += '<div class="anec-item">' +
+      '<div class="anec-title">' + (i + 1) + '. ' + a.t + '</div>' +
+      '<div class="anec-line"><b>起因</b>' + a.c + '</div>' +
+      '<div class="anec-line"><b>经过</b>' + a.p + '</div>' +
+      '<div class="anec-line"><b>结果</b>' + a.r + '</div>' +
+      '</div>';
+  }
+  return html;
+}
+
 function buildComparison(norm, persona) {
   var rows = [];
   for (var i = 0; i < DIMENSIONS.length; i++) {
@@ -658,13 +760,14 @@ function finishQuiz() {
   document.getElementById("charSub").innerText = persona.sub;
   document.getElementById("charInfo").innerText = persona.title + " · " + persona.period + " · " + persona.nation;
 
-  // 左侧肖像（图片缺失时回落到姓名占位）
+  // 左侧肖像：从该人物的图片池中随机选一张
   var portrait = document.getElementById("charPortrait");
   var fallback = document.getElementById("portraitFallback");
   document.getElementById("portraitName").innerText = persona.name;
   portrait.style.display = "block";
   fallback.style.display = "none";
-  portrait.src = persona.img || "";
+  var pool = persona.imgs || [];
+  portrait.src = pool.length ? pool[Math.floor(Math.random() * pool.length)] : "";
 
   // 左侧名言 / 选文
   document.getElementById("quoteBox").innerHTML =
@@ -677,6 +780,7 @@ function finishQuiz() {
     '<br><br><span class="an-label">人物解读</span><br>' + persona.desc;
 
   document.getElementById("worksBox").innerHTML = "<strong>代表作：</strong>" + persona.works;
+  document.getElementById("anecBox").innerHTML = buildAnecdotes(persona);
   document.getElementById("tagBox").innerHTML = buildTags(norm);
   var cmp = buildComparison(norm, persona);
   document.getElementById("similarBox").innerHTML = "<h4>相似点</h4>" + cmp.similar;
