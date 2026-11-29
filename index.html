@@ -204,6 +204,19 @@ body{background:#120414;color:#fff;font-family:-apple-system,"PingFang SC","Micr
 #petWire.show{opacity:1;transform:translateX(0)}
 #petDark{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:70;transition:opacity .9s ease}
 
+/* 弹弓 / 小鸡 / 羽毛 */
+#petLayer .sling{position:absolute;width:60px;height:90px;pointer-events:none;filter:drop-shadow(0 8px 12px rgba(0,0,0,.4))}
+.sling .band{transform-origin:30px 46px;transition:transform .45s ease}
+.sling.pull .band{transform:translateY(26px) scaleY(1.25)}
+#petWrap.pullback{transform:translateY(18px) scale(.92)}
+.chick{position:absolute;width:44px;height:44px;pointer-events:none;transition:transform .45s ease,opacity .45s}
+.chick.hit{transform:translateY(26px) rotate(78deg) scale(.9);opacity:.22}
+.feather{position:absolute;width:10px;height:16px;background:#ffd94a;border-radius:60% 60% 40% 40%/70% 70% 30% 30%;pointer-events:none;animation:featherFall 2.4s ease-in forwards}
+@keyframes featherFall{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--dx,20px),130px) rotate(var(--rot,180deg));opacity:0}}
+.funText{position:fixed;left:50%;top:36%;font-size:64px;font-weight:900;color:#ff3b6b;letter-spacing:8px;z-index:75;pointer-events:none;
+  -webkit-text-stroke:3px #fff7ee;opacity:0;animation:funPop 1.7s ease forwards}
+@keyframes funPop{0%{opacity:0;transform:translate(-50%,-50%) scale(.5) rotate(-8deg)}30%{opacity:1;transform:translate(-50%,-50%) scale(1.15) rotate(3deg)}75%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.06)}}
+
 /* ============ 杂志画 × 新拟态 主题 ============ */
 :root{--rose:#ff3b6b;--teal:#0fb5a6;--crim:#e0263c;--dusty:#d8a7b1;--paper:246,239,230;--ink:#1c1a22;--pa:.92}
 body{background:#070510;color:#f3ece2;font-family:Georgia,"Noto Serif SC","Songti SC","Microsoft YaHei",serif}
@@ -1639,7 +1652,8 @@ mpRender();
 <script>
 /* ============ 实验模式：宠物模式 ============ */
 var PET_ON_KEY = "exp_pet_on";
-var petOn = false, petsData = [], petIdleTimer = null, petLoopTimer = null, gagBusy = false, actx = null;
+var petOn = false, petsData = [], petIdleTimer = null, petLoopTimer = null, gagBusy = false, sceneBusy = false, actx = null;
+var petBonusMiss = 0, petLastBonus = 0, actMiss = {};
 
 var PET_SVG = '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
   '<ellipse cx="50" cy="60" rx="33" ry="29" fill="#ffd94a"/>' +
@@ -1826,25 +1840,183 @@ function startGag() {
   }, 8200);
 }
 
+var SLING_SVG = '<svg viewBox="0 0 60 90" xmlns="http://www.w3.org/2000/svg">' +
+  '<path d="M30 88 V46" stroke="#7a4b26" stroke-width="7" stroke-linecap="round"/>' +
+  '<path d="M30 46 L12 16" stroke="#7a4b26" stroke-width="7" stroke-linecap="round"/>' +
+  '<path d="M30 46 L48 16" stroke="#7a4b26" stroke-width="7" stroke-linecap="round"/>' +
+  '<path class="band" d="M12 16 Q30 58 48 16" stroke="#c8443c" stroke-width="4" fill="none" stroke-linecap="round"/></svg>';
+
+var CHICK_SVG = '<svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">' +
+  '<ellipse cx="22" cy="25" rx="15" ry="14" fill="#ffdf5e"/>' +
+  '<circle cx="17" cy="21" r="2.6" fill="#1c1a22"/><circle cx="27" cy="21" r="2.6" fill="#1c1a22"/>' +
+  '<path d="M19 27 l3 3 l3 -3 z" fill="#f0913c"/>' +
+  '<path d="M14 38 l-2 4 M30 38 l2 4" stroke="#f0913c" stroke-width="3" stroke-linecap="round"/></svg>';
+
+function onQuizPage() {
+  var q = document.getElementById("page-quiz");
+  return !!(q && q.classList.contains("active"));
+}
+function pickAction() {
+  var acts = [
+    { k: "roar", w: 24 },
+    { k: "roll", w: 20 },
+    { k: "sling", w: 38 },
+    { k: "wire", w: onQuizPage() ? 2 : 14 }
+  ];
+  var total = 0;
+  acts.forEach(function (a) { a.w = a.w * (1 + (actMiss[a.k] || 0) * 0.8); total += a.w; });
+  var r = Math.random() * total, acc = 0;
+  for (var i = 0; i < acts.length; i++) { acc += acts[i].w; if (r <= acc) return acts[i].k; }
+  return "roar";
+}
+function rollBonus() {
+  var p = [1 / 3, 2 / 3, 1][Math.min(petBonusMiss, 2)];
+  if (Date.now() - petLastBonus > 120000) p = 1;
+  if (Math.random() < p) { petBonusMiss = 0; petLastBonus = Date.now(); return true; }
+  petBonusMiss++;
+  return false;
+}
+function showFunText() {
+  var t = document.createElement("div");
+  t.className = "funText"; t.textContent = "好玩！";
+  document.body.appendChild(t);
+  setTimeout(function () { t.remove(); }, 1800);
+}
+
+function playSlingshot() {
+  if (!petOn || gagBusy || sceneBusy) return;
+  var w = document.getElementById("petWrap");
+  if (!w) return;
+  sceneBusy = true;
+  w.classList.remove("bob", "roll", "roar");
+  petSay("看我这个。");
+  var vw = window.innerWidth, vh = window.innerHeight;
+  var corners = [[40, 120], [vw - 140, 120], [40, vh - 300], [vw - 140, vh - 300]];
+  var c = corners[Math.floor(Math.random() * 4)];
+  var sl = document.createElement("div");
+  sl.className = "sling"; sl.id = "slingEl";
+  sl.style.left = c[0] + "px"; sl.style.top = c[1] + "px";
+  sl.innerHTML = SLING_SVG;
+  document.getElementById("petLayer").appendChild(sl);
+  var r = w.getBoundingClientRect();
+  w.style.transition = "left .45s ease, top .45s ease, transform .3s ease";
+  w.style.right = "auto"; w.style.bottom = "auto";
+  w.style.left = r.left + "px"; w.style.top = r.top + "px";
+  setTimeout(function () { w.style.left = (c[0] + 8) + "px"; w.style.top = (c[1] - 34) + "px"; }, 30);
+  setTimeout(function () { sl.classList.add("pull"); w.classList.add("pullback"); }, 700);
+  setTimeout(function () {
+    w.classList.remove("pullback"); sl.classList.remove("pull");
+    launchPet(w, c[0] + 20, c[1] - 20);
+    setTimeout(function () { sl.remove(); }, 700);
+  }, 1500);
+  setTimeout(function () {
+    sceneBusy = false;
+    if (petOn) w.classList.add("bob");
+    if (rollBonus()) {
+      showFunText();
+      setTimeout(playChicks, 1200);
+    }
+  }, 3900);
+}
+
+function launchPet(w, x0, y0) {
+  var vw = window.innerWidth - 90, vh = window.innerHeight - 90;
+  var frames = [{ transform: "translate(0,0)" }];
+  var cx = x0, cy = y0;
+  for (var i = 0; i < 7; i++) {
+    var nx = 20 + Math.random() * Math.max(60, vw - 20);
+    var ny = 20 + Math.random() * Math.max(60, vh - 20);
+    frames.push({ transform: "translate(" + (nx - x0) + "px," + (ny - y0) + "px)" });
+    cx = nx; cy = ny;
+  }
+  try { w.animate(frames, { duration: 2100, easing: "cubic-bezier(.3,.1,.5,1)" }); } catch (e) {}
+  setTimeout(function () {
+    w.style.transition = "none";
+    w.style.left = cx + "px"; w.style.top = cy + "px";
+    setTimeout(function () { w.style.transition = ""; }, 60);
+  }, 2150);
+}
+
+function playChicks() {
+  if (!petOn) return;
+  var layer = document.getElementById("petLayer");
+  var w = document.getElementById("petWrap");
+  if (!layer || !w) return;
+  sceneBusy = true;
+  var n = 4 + Math.floor(Math.random() * 4);
+  var chicks = [];
+  for (var i = 0; i < n; i++) {
+    var c = document.createElement("div");
+    c.className = "chick";
+    c.style.left = (30 + Math.random() * (window.innerWidth - 120)) + "px";
+    c.style.top = (window.innerHeight * 0.45 + Math.random() * window.innerHeight * 0.32) + "px";
+    c.innerHTML = CHICK_SVG;
+    layer.appendChild(c);
+    chicks.push(c);
+  }
+  petSay("一、二、三——");
+  setTimeout(function () {
+    var r = w.getBoundingClientRect();
+    w.style.transition = "none";
+    w.style.right = "auto"; w.style.bottom = "auto";
+    w.style.left = r.left + "px"; w.style.top = r.top + "px";
+    try {
+      w.animate([
+        { transform: "translate(-120px,0)" },
+        { transform: "translate(" + (window.innerWidth * 0.5) + "px,0)" }
+      ], { duration: 850, easing: "cubic-bezier(.2,.8,.3,1)" });
+    } catch (e) {}
+    setTimeout(function () {
+      var hit = 0;
+      chicks.forEach(function (c) {
+        if (Math.random() < 0.72) { hit++; c.classList.add("hit"); spawnFeathers(c); }
+      });
+      petSay("撞倒 " + hit + " 只！");
+      setTimeout(function () {
+        chicks.forEach(function (c) { c.remove(); });
+        sceneBusy = false;
+        if (petOn) w.classList.add("bob");
+      }, 2700);
+    }, 880);
+  }, 900);
+}
+
+function spawnFeathers(c) {
+  var r = c.getBoundingClientRect();
+  var num = 3 + Math.floor(Math.random() * 6);
+  for (var i = 0; i < num; i++) {
+    var f = document.createElement("div");
+    f.className = "feather";
+    f.style.left = (r.left + 10 + Math.random() * 24) + "px";
+    f.style.top = (r.top + 10 + Math.random() * 20) + "px";
+    f.style.setProperty("--dx", (Math.random() * 80 - 40) + "px");
+    f.style.setProperty("--rot", (Math.random() * 540 - 270) + "deg");
+    f.style.animationDelay = (Math.random() * 0.25) + "s";
+    document.body.appendChild(f);
+    (function (el) { setTimeout(function () { el.remove(); }, 2700); })(f);
+  }
+}
+
 function startPetLoops() {
   stopPetLoops();
   petLoopTimer = setInterval(function () {
-    if (!petOn || gagBusy) return;
+    if (!petOn || gagBusy || sceneBusy) return;
     var w = document.getElementById("petWrap");
     if (!w) return;
-    var r = Math.random();
-    if (r < 0.2) { startGag(); }
-    else if (r < 0.55) {
+    var act = pickAction();
+    actMiss[act] = 0;
+    ["roar", "roll", "sling", "wire"].forEach(function (k) { if (k !== act) actMiss[k] = (actMiss[k] || 0) + 1; });
+    if (act === "wire") { startGag(); return; }
+    if (act === "sling") { playSlingshot(); return; }
+    if (act === "roar") {
       w.classList.add("roar"); playGrowl();
       petSay(["哼！", "看我！", "别写了！"][Math.floor(Math.random() * 3)]);
       setTimeout(function () { w.classList.remove("roar"); }, 620);
-    } else if (r < 0.82) {
-      w.classList.add("roll");
-      setTimeout(function () { w.classList.remove("roll"); }, 1100);
-    } else {
-      petSay("……");
+      return;
     }
-  }, 15000);
+    w.classList.add("roll");
+    setTimeout(function () { w.classList.remove("roll"); }, 1100);
+  }, 20000);
 }
 function stopPetLoops() { if (petLoopTimer) { clearInterval(petLoopTimer); petLoopTimer = null; } }
 
