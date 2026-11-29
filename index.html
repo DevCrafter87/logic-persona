@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="zh-CN"> 
     <head> 
         <meta charset="UTF-8"> 
@@ -208,7 +208,7 @@ body{background:#120414;color:#fff;font-family:-apple-system,"PingFang SC","Micr
 #petLayer .sling{position:absolute;width:60px;height:90px;pointer-events:none;filter:drop-shadow(0 8px 12px rgba(0,0,0,.4))}
 .sling .band{transform-origin:30px 46px;transition:transform .9s cubic-bezier(.2,.7,.3,1)}
 .sling.pull .band{transform:translateY(30px) scaleY(1.32)}
-#petWrap.pullback{transform:translateY(18px) scale(.92)}
+#petWrap.pullback{transform:translateY(34px) scale(.78) rotate(-2deg);transition:transform 1.7s cubic-bezier(.4,0,.85,.3)}
 .chick{position:absolute;width:44px;height:44px;pointer-events:none;transition:transform .45s ease,opacity .45s}
 .chick.hit{transform:translateY(26px) rotate(78deg) scale(.9);opacity:.22}
 .feather{position:absolute;width:10px;height:16px;background:#ffd94a;border-radius:60% 60% 40% 40%/70% 70% 30% 30%;pointer-events:none;animation:featherFall 2.4s ease-in forwards}
@@ -216,6 +216,77 @@ body{background:#120414;color:#fff;font-family:-apple-system,"PingFang SC","Micr
 .funText{position:fixed;left:50%;top:36%;font-size:64px;font-weight:900;color:#ff3b6b;letter-spacing:8px;z-index:75;pointer-events:none;
   -webkit-text-stroke:3px #fff7ee;opacity:0;animation:funPop 1.7s ease forwards}
 @keyframes funPop{0%{opacity:0;transform:translate(-50%,-50%) scale(.5) rotate(-8deg)}30%{opacity:1;transform:translate(-50%,-50%) scale(1.15) rotate(3deg)}75%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.06)}}
+
+/* ============ 弹弓蓄力增强 / 弹跳 ============ */
+.sling.charge{animation:slingShake .16s linear infinite alternate}
+.sling.charge::after{content:"";position:absolute;inset:-16px;border-radius:50%;pointer-events:none;z-index:0;
+  background:radial-gradient(circle,rgba(255,206,110,.42),rgba(255,180,60,0) 68%);
+  animation:chargeGlow .46s ease-in-out infinite alternate}
+@keyframes chargeGlow{from{opacity:.22;transform:scale(.9)}to{opacity:.85;transform:scale(1.1)}}
+@keyframes slingShake{from{transform:translateX(-1.2px)}to{transform:translateX(1.2px)}}
+.sling.charge .band{transform:translateY(44px) scaleY(1.78);transition:transform 2.1s cubic-bezier(.45,0,.85,.25)}
+.spd{position:absolute;width:4px;border-radius:3px;pointer-events:none;z-index:2;
+  background:linear-gradient(180deg,rgba(255,226,150,0),rgba(255,232,170,1));
+  box-shadow:0 0 8px rgba(255,214,120,.9);animation:spdFly .4s linear forwards}
+@keyframes spdFly{0%{opacity:0;transform:translateY(0) scaleY(.35)}25%{opacity:1}100%{opacity:0;transform:translateY(-54px) scaleY(1.5)}}
+.dust{position:absolute;width:16px;height:16px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,236,180,.75),rgba(255,200,90,0) 70%);animation:dustPop .55s ease-out forwards}
+@keyframes dustPop{0%{transform:scale(.35);opacity:.95}100%{transform:scale(2.6);opacity:0}}
+
+/* ============ 入侵模式：呲水枪 / 水墨 / 刷子收墨 ============ */
+#petGun{position:absolute;right:-28px;top:44px;width:46px;height:30px;opacity:0;transform:translateX(16px) scale(.7);
+  transform-origin:left center;transition:opacity .3s ease,transform .3s ease;pointer-events:none}
+#petGun.show{opacity:1;transform:translateX(0) scale(1)}
+.waterSplat{position:fixed;left:50%;top:50%;width:50vmin;height:40vmin;margin:-20vmin 0 0 -25vmin;z-index:74;pointer-events:none;
+  background:
+    radial-gradient(closest-side at 42% 46%,rgba(226,248,255,.52),rgba(122,202,255,.3) 56%,rgba(120,196,255,0) 78%),
+    radial-gradient(closest-side at 66% 60%,rgba(190,236,255,.42),rgba(150,220,255,0) 72%);
+  box-shadow:inset 0 0 44px rgba(255,255,255,.34);mix-blend-mode:screen;
+  filter:blur(1.2px);border-radius:47% 53% 58% 42%/52% 45% 55% 48%;
+  transform:scale(.35);opacity:0;animation:splatIn .42s cubic-bezier(.2,1.4,.4,1) forwards;transition:opacity .5s ease}
+.waterSplat::before{content:"";position:absolute;inset:18% 14%;border-radius:52% 48% 44% 56%/46% 52% 48% 54%;
+  background:radial-gradient(circle at 50% 50%,rgba(240,252,255,.55),rgba(150,215,255,.22) 66%,transparent 78%)}
+.waterSplat::after{content:"";position:absolute;inset:-8%;border:2px solid rgba(215,246,255,.55);border-radius:50%;
+  animation:splatRing .62s ease-out forwards}
+@keyframes splatRing{0%{transform:scale(.45);opacity:0}35%{opacity:1}100%{transform:scale(1.12);opacity:0}}
+.waterSplat.out{opacity:0}
+@keyframes splatIn{0%{transform:scale(.3) rotate(-8deg);opacity:0}55%{transform:scale(1.06) rotate(2deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
+.wdrop{position:fixed;width:7px;height:7px;border-radius:50%;background:rgba(190,236,255,.92);z-index:74;
+  pointer-events:none;box-shadow:0 0 8px rgba(160,220,255,.8)}
+.option-card .ink-orig{display:block;position:relative;z-index:3;transition:opacity 1.1s ease}
+.option-card.inking .ink-orig{opacity:.16}
+.option-card.restoring .ink-orig{opacity:1}
+.option-card .ink-flow{position:absolute;inset:0;z-index:4;display:block;padding:inherit;margin:0;
+  color:#0d0712;text-shadow:0 0 4px rgba(255,255,255,.38);font:inherit;line-height:inherit;letter-spacing:inherit;
+  clip-path:inset(0 0 100% 0);opacity:.94;filter:blur(.35px);pointer-events:none;
+  animation:inkReveal 4s cubic-bezier(.34,.06,.3,1) var(--inkDelay,0s) forwards}
+@keyframes inkReveal{
+  0%{clip-path:inset(0 0 100% 0);transform:translateY(-10px) scaleY(.92)}
+  55%{clip-path:inset(0 0 26% 0);transform:translateY(-2px) scaleY(1.02)}
+  100%{clip-path:inset(0 0 0 0);transform:translateY(0) scaleY(1)}
+}
+.option-card .ink-drip{position:absolute;top:var(--dTop,24%);left:var(--dLeft,20%);width:3px;height:0;z-index:5;
+  border-radius:3px;background:linear-gradient(180deg,rgba(13,7,18,.95),rgba(13,7,18,.1));
+  animation:inkDrip 2.8s ease-in var(--dDelay,0s) forwards;pointer-events:none}
+@keyframes inkDrip{0%{height:0;opacity:0}18%{opacity:.95}70%{height:var(--dH,52px);opacity:.8}100%{height:var(--dH,52px);opacity:0}}
+.option-card .ink-pool{position:absolute;left:0;right:0;bottom:0;height:0;z-index:2;pointer-events:none;
+  background:linear-gradient(180deg,rgba(13,7,18,0),rgba(13,7,18,.55));
+  border-radius:46% 54% 0 0/12px 12px 0 0;animation:inkPool 4s ease var(--inkDelay,0s) forwards}
+@keyframes inkPool{to{height:16%}}
+.option-card.restoring .ink-flow{animation:inkDrain 1s ease forwards}
+@keyframes inkDrain{to{clip-path:inset(100% 0 0 0);opacity:.85}}
+.option-card.restoring .ink-pool{animation:inkPoolOut .9s ease forwards}
+@keyframes inkPoolOut{from{height:16%}to{height:0}}
+.option-card.restoring .ink-drip{opacity:0;transition:opacity .3s}
+.option-card.restoring .ink-orig{color:inherit;text-shadow:inherit;
+  clip-path:inset(0 100% 0 0);animation:inkRewrite 2.3s .35s ease forwards}
+@keyframes inkRewrite{to{clip-path:inset(0 0 0 0)}}
+#invProps{position:absolute;display:flex;align-items:flex-end;pointer-events:none;z-index:68;
+  opacity:0;transform:translateY(14px) scale(.8);transition:opacity .3s ease,transform .45s cubic-bezier(.34,1.4,.6,1)}
+#invProps.show{opacity:1;transform:translateY(0) scale(1)}
+#invProps .inv-brush{width:62px;height:62px;transform-origin:70% 80%;animation:brushWig 1.5s ease-in-out infinite}
+@keyframes brushWig{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(12deg)}}
+#invProps .inv-bucket{width:56px;height:56px;margin-left:-6px}
 
 /* ============ 杂志画 × 新拟态 主题 ============ */
 :root{--rose:#ff3b6b;--teal:#0fb5a6;--crim:#e0263c;--dusty:#d8a7b1;--paper:246,239,230;--ink:#1c1a22;--pa:.92}
@@ -322,7 +393,7 @@ body{background:#070510;color:#f3ece2;font-family:Georgia,"Noto Serif SC","Songt
             <button class="home-btn btn-main" data-tip="30 道表面题，大约 3 分钟。答完会得到八维语言逻辑雷达图、最接近的作家人格，以及你们之间的相似点和差异点。" onclick="startQuiz('simple')"><span>开启测试</span><span>→</span></button> 
             <button class="home-btn btn-detail" data-tip="深度题版本，题目更细、维度更准。需要关注作者后解锁，解锁状态会记在本机。" onclick="tryDetail()"><span>详细测试</span><span class="lock-tag" id="lockTag">🔒 需关注</span></button> 
             <button class="home-btn btn-history" data-tip="查看这台设备上保存过的测试结果，可以回看每一份画像，也可以单条删除或清空。" onclick="showHistory()"><span>历史记录</span><span>→</span></button> 
-            <button class="home-btn btn-exp" data-tip="不太正经的小实验区：宠物模式（桌面上养一只会闹脾气的小东西）、入侵模式（暂未开放）、以及一个留给下个想法的空位。" onclick="showExp()"><span>实验模式</span><span>LAB</span></button> 
+            <button class="home-btn btn-exp" data-tip="不太正经的小实验区：宠物模式（桌面上养一只会闹脾气的小东西）、入侵模式（呲水枪：把选项文字喷成水墨再收回去）、以及一个留给下个想法的空位。" onclick="showExp()"><span>实验模式</span><span>LAB</span></button> 
             <div class="home-footer">© 秋川</div> 
         </div> 
 
@@ -353,13 +424,16 @@ body{background:#070510;color:#f3ece2;font-family:Georgia,"Noto Serif SC","Songt
                         <div class="pet-note">当前是纯静态站点，新增的宠物写不回你的存储库，所以先做成展示位并置灰；这一块之后会重新启用。</div>
                     </div>
                 </div>
-                <div class="exp-item locked">
+                <div class="exp-item">
                     <div class="exp-row">
                         <div>
                             <div class="exp-name">入侵模式</div>
-                            <div class="exp-desc">暂定。等你先见过宠物闹脾气，再聊这个。</div>
+                            <div class="exp-desc">答题时约每 3 分钟，奶龙会掏出呲水枪：屏幕中心先挂 3 秒水渍，选项文字被喷成水墨往下流，再拿刷子和油漆桶把墨收走、把原文写回去。</div>
                         </div>
-                        <span class="exp-badge">暂未开放</span>
+                        <div class="switch" id="invSwitch" onclick="toggleInv()" role="switch" aria-checked="false" title="开启 / 关闭入侵模式">
+                            <span class="sw-eyes" aria-hidden="true"><i></i><i></i></span>
+                            <span class="sw-knob"></span>
+                        </div>
                     </div>
                 </div>
                 <div class="exp-item locked">
@@ -1673,6 +1747,12 @@ var WIRE_SVG = '<svg viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg">' +
   '<rect x="43" y="10" width="12" height="10" rx="3" fill="#2a2433"/>' +
   '<rect x="55" y="13" width="5" height="2" fill="#8b7f90"/></svg>';
 
+var GUN_SVG = '<svg viewBox="0 0 64 40" xmlns="http://www.w3.org/2000/svg">' +
+  '<path d="M8 16 h34 a6 6 0 0 1 6 6 v4 h-9 v-4 h-9 v8 a4 4 0 0 1 -4 4 h-6 a4 4 0 0 1 -4 -4 v-8 h-8 z" fill="#5ac8ff"/>' +
+  '<rect x="44" y="14" width="14" height="8" rx="4" fill="#2a8fd0"/>' +
+  '<path d="M20 30 l-3 9 h6 l2 -9z" fill="#2a8fd0"/>' +
+  '<circle cx="14" cy="23" r="2.4" fill="#d9f4ff"/></svg>';
+
 function petDefaults() {
   return [{ name: "奶龙", time: "内置 · 2026-11-30", src: "内置角色 · 市场形象（本地示意绘制）" }];
 }
@@ -1760,7 +1840,7 @@ function spawnPet() {
   if (old) { old.hidden = false; return; }
   var w = document.createElement("div");
   w.id = "petWrap"; w.className = "bob";
-  w.innerHTML = PET_SVG + '<div id="petBubble"></div><div id="petWire">' + WIRE_SVG + "</div>";
+  w.innerHTML = PET_SVG + '<div id="petBubble"></div><div id="petWire">' + WIRE_SVG + "</div><div id=\"petGun\">" + GUN_SVG + "</div>";
   layer.appendChild(w);
   bindPetDrag(w);
 }
@@ -1883,6 +1963,17 @@ function showFunText() {
   setTimeout(function () { t.remove(); }, 1800);
 }
 
+function spawnSpeedLine(sl) {
+  var el = document.createElement("i");
+  el.className = "spd";
+  el.style.left = (2 + Math.random() * 60).toFixed(0) + "px";
+  el.style.top = (12 + Math.random() * 62).toFixed(0) + "px";
+  el.style.height = (22 + Math.random() * 24).toFixed(0) + "px";
+  el.style.animationDuration = (0.32 + Math.random() * 0.18).toFixed(2) + "s";
+  sl.appendChild(el);
+  setTimeout(function () { if (el.parentNode) el.remove(); }, 620);
+}
+
 function playSlingshot() {
   if (!petOn || gagBusy || sceneBusy) return;
   var w = document.getElementById("petWrap");
@@ -1899,42 +1990,102 @@ function playSlingshot() {
   sl.innerHTML = SLING_SVG;
   document.getElementById("petLayer").appendChild(sl);
   var r = w.getBoundingClientRect();
-  w.style.transition = "left .7s ease, top .7s ease, transform .85s cubic-bezier(.2,.7,.3,1)";
+  w.style.transition = "left .7s ease, top .7s ease";
   w.style.right = "auto"; w.style.bottom = "auto";
   w.style.left = r.left + "px"; w.style.top = r.top + "px";
-  setTimeout(function () { w.style.left = (c[0] + 8) + "px"; w.style.top = (c[1] - 34) + "px"; }, 30);
-  setTimeout(function () { sl.classList.add("pull"); w.classList.add("pullback"); }, 900);
+  setTimeout(function () { w.style.left = (c[0] + 12) + "px"; w.style.top = (c[1] - 30) + "px"; }, 30);
+  // 进入弹簧 → 蓄力：弹簧带用力后移 + 速度线
+  var spdTimer = null;
   setTimeout(function () {
-    w.classList.remove("pullback"); sl.classList.remove("pull");
+    sl.classList.add("charge");
+    w.style.transform = "";
+    w.classList.add("pullback");
+    for (var i = 0; i < 6; i++) spawnSpeedLine(sl);
+    spdTimer = setInterval(function () {
+      if (document.body.contains(sl)) spawnSpeedLine(sl);
+      else { clearInterval(spdTimer); spdTimer = null; }
+    }, 110);
+  }, 780);
+  // 从进入弹簧起约 2.6 秒发射
+  setTimeout(function () {
+    if (spdTimer) { clearInterval(spdTimer); spdTimer = null; }
+    sl.classList.remove("charge");
+    w.classList.remove("pullback");
     launchPet(w, c[0] + 20, c[1] - 20);
-    setTimeout(function () { sl.remove(); }, 600);
-  }, 2450);
-  setTimeout(function () {
-    sceneBusy = false;
-    if (petOn) w.classList.add("bob");
-    if (rollBonus()) {
-      showFunText();
-      setTimeout(playChicks, 1200);
-    }
-  }, 3800);
+    setTimeout(function () { if (sl.parentNode) sl.remove(); }, 700);
+  }, 3400);
 }
 
 function launchPet(w, x0, y0) {
-  var vw = window.innerWidth - 90, vh = window.innerHeight - 90;
-  var frames = [{ transform: "translate(0,0)" }];
-  var cx = x0, cy = y0;
-  for (var i = 0; i < 7; i++) {
-    var nx = 20 + Math.random() * Math.max(60, vw - 20);
-    var ny = 20 + Math.random() * Math.max(60, vh - 20);
-    frames.push({ transform: "translate(" + (nx - x0) + "px," + (ny - y0) + "px)" });
-    cx = nx; cy = ny;
-  }
-  try { w.animate(frames, { duration: 1150, easing: "cubic-bezier(.15,.9,.3,1)" }); } catch (e) {}
+  var vw = Math.max(60, window.innerWidth - 110);
+  var vh = Math.max(60, window.innerHeight - 110);
+  var tx = 20 + Math.random() * vw, ty = 20 + Math.random() * vh;
+  w.style.transition = "none";
+  w.style.right = "auto"; w.style.bottom = "auto";
+  w.style.left = x0 + "px"; w.style.top = y0 + "px";
+  try {
+    w.animate([
+      { transform: "translate(0,0) rotate(0deg) scale(1)" },
+      { transform: "translate(" + ((tx - x0) * 0.72).toFixed(0) + "px," + ((ty - y0) * 0.72).toFixed(0) + "px) rotate(160deg) scale(1.12)" },
+      { transform: "translate(" + (tx - x0).toFixed(0) + "px," + (ty - y0).toFixed(0) + "px) rotate(300deg) scale(1)" }
+    ], { duration: 850, easing: "cubic-bezier(.12,.85,.28,1)" });
+  } catch (e) {}
   setTimeout(function () {
     w.style.transition = "none";
-    w.style.left = cx + "px"; w.style.top = cy + "px";
-    setTimeout(function () { w.style.transition = ""; }, 60);
-  }, 1180);
+    w.style.left = tx.toFixed(0) + "px"; w.style.top = ty.toFixed(0) + "px";
+    startBounce(w);
+  }, 860);
+}
+
+function puffDust(x, y) {
+  var d = document.createElement("div");
+  d.className = "dust";
+  d.style.left = (x - 8).toFixed(0) + "px";
+  d.style.top = (y - 8).toFixed(0) + "px";
+  (document.getElementById("petLayer") || document.body).appendChild(d);
+  setTimeout(function () { if (d.parentNode) d.remove(); }, 620);
+}
+
+function startBounce(w) {
+  var end = Date.now() + 9400;
+  function hop() {
+    if (!petOn || !document.body.contains(w) || Date.now() >= end) { endBounce(w); return; }
+    var r = w.getBoundingClientRect();
+    w.style.transition = "none";
+    w.style.left = r.left.toFixed(0) + "px";
+    w.style.top = r.top.toFixed(0) + "px";
+    w.style.right = "auto"; w.style.bottom = "auto";
+    var vw = Math.max(40, window.innerWidth - r.width - 16);
+    var vh = Math.max(40, window.innerHeight - r.height - 16);
+    var nx = 10 + Math.random() * vw;
+    var ny = 10 + Math.random() * vh;
+    var rot = Math.random() * 120 - 60;
+    var dur = 340 + Math.random() * 200;
+    try {
+      w.animate([
+        { transform: "translate(0,0) rotate(0deg)" },
+        { transform: "translate(" + ((nx - r.left) * 0.55).toFixed(0) + "px," + (((ny - r.top) * 0.55) - 26).toFixed(0) + "px) rotate(" + (rot * 0.5).toFixed(0) + "deg)" },
+        { transform: "translate(" + (nx - r.left).toFixed(0) + "px," + (ny - r.top).toFixed(0) + "px) rotate(" + rot.toFixed(0) + "deg)" }
+      ], { duration: dur, easing: "cubic-bezier(.3,.7,.45,1)" });
+    } catch (e) {}
+    setTimeout(function () {
+      w.style.transition = "none";
+      w.style.left = nx.toFixed(0) + "px"; w.style.top = ny.toFixed(0) + "px";
+      puffDust(nx + r.width / 2, ny + r.height - 4);
+      hop();
+    }, dur + 15);
+  }
+  hop();
+}
+
+function endBounce(w) {
+  w.style.transition = "";
+  sceneBusy = false;
+  if (petOn) w.classList.add("bob");
+  if (rollBonus()) {
+    showFunText();
+    setTimeout(playChicks, 1200);
+  }
 }
 
 function playChicks() {
@@ -1997,6 +2148,221 @@ function spawnFeathers(c) {
   }
 }
 
+/* ============ 入侵模式：呲水枪 / 水墨 / 刷子收墨 ============ */
+var INV_ON_KEY = "exp_inv_on", INV_START_KEY = "exp_inv_start", INV_USED_KEY = "exp_inv_used", INV_SEQ_KEY = "exp_inv_seq";
+var invOn = false, invBusy = false, invLast = 0, invTimer = null, invSeq = 0, invUsed = [], invStart = 0, invToken = 0;
+var INV_GAP = 150000;
+
+var BRUSH_SVG = '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">' +
+  '<rect x="29" y="9" width="8" height="31" rx="4" fill="#c98a4b"/>' +
+  '<rect x="26" y="5" width="14" height="8" rx="4" fill="#8d5a2b"/>' +
+  '<path d="M25 40 h18 l-2 12 q-7 6 -14 0 z" fill="#4a3a52"/>' +
+  '<path d="M27 49 q5 4 10 0" stroke="#8b6b95" stroke-width="2" fill="none"/></svg>';
+var BUCKET_SVG = '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">' +
+  '<path d="M14 22 h36 l-4 32 q-14 6 -28 0 z" fill="#5a6470"/>' +
+  '<ellipse cx="32" cy="22" rx="18" ry="6" fill="#7d8894"/>' +
+  '<ellipse cx="32" cy="23" rx="13" ry="4" fill="#120a16"/>' +
+  '<path d="M18 24 q14 7 28 0" stroke="#3c454f" stroke-width="2" fill="none"/></svg>';
+
+function loadInv() {
+  try {
+    invOn = localStorage.getItem(INV_ON_KEY) === "1";
+    invStart = parseInt(localStorage.getItem(INV_START_KEY) || "0", 10) || 0;
+    invSeq = parseInt(localStorage.getItem(INV_SEQ_KEY) || "0", 10) || 0;
+    invUsed = JSON.parse(localStorage.getItem(INV_USED_KEY) || "[]") || [];
+    if (!(invUsed instanceof Array)) invUsed = [];
+  } catch (e) { invUsed = []; }
+  if (!invStart) invStart = Date.now();
+}
+function saveInv() {
+  try {
+    localStorage.setItem(INV_ON_KEY, invOn ? "1" : "0");
+    localStorage.setItem(INV_START_KEY, String(invStart));
+    localStorage.setItem(INV_SEQ_KEY, String(invSeq));
+    localStorage.setItem(INV_USED_KEY, JSON.stringify(invUsed));
+  } catch (e) {}
+}
+
+function toggleInv() {
+  invOn = !invOn;
+  var sw = document.getElementById("invSwitch");
+  if (sw) { sw.classList.toggle("on", invOn); sw.setAttribute("aria-checked", invOn ? "true" : "false"); }
+  if (invOn) {
+    invStart = Date.now();
+    invUsed = []; invSeq = 0;
+    invLast = Date.now();
+    ensureAudio();
+    petSay("我来了。");
+  }
+  saveInv();
+}
+
+function startInvLoop() {
+  if (invTimer) return;
+  invTimer = setInterval(invTick, 1000);
+}
+function invTick() {
+  if (!invOn || invBusy || gagBusy || sceneBusy) return;
+  if (!onQuizPage()) return;
+  if (Date.now() - invLast < INV_GAP) return;
+  invLast = Date.now();
+  playWaterGun();
+}
+
+/* 按开启时间的 2 小时分 4 区；每次触发推进一格；四格都触发过后完全随机 */
+function pickInvZone() {
+  var span = 7200000, q = span / 4;
+  var timeZone = Math.floor(((Date.now() - invStart) % span) / q);
+  var pos;
+  if (invUsed.length >= 4) {
+    pos = Math.floor(Math.random() * 4);
+  } else {
+    pos = (timeZone + invSeq) % 4;
+    var guard = 0;
+    while (invUsed.indexOf(pos) >= 0 && guard++ < 8) pos = (pos + 1) % 4;
+    if (invUsed.indexOf(pos) < 0) invUsed.push(pos);
+  }
+  invSeq++;
+  saveInv();
+  return pos;
+}
+
+function invEsc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function shootWater(w) {
+  var r = w.getBoundingClientRect();
+  var sx = r.left + r.width * 0.72, sy = r.top + r.height * 0.45;
+  var cx = window.innerWidth / 2, cy = window.innerHeight / 2;
+  for (var i = 0; i < 9; i++) {
+    (function (i) {
+      var d = document.createElement("i");
+      d.className = "wdrop";
+      d.style.left = sx.toFixed(0) + "px"; d.style.top = sy.toFixed(0) + "px";
+      document.body.appendChild(d);
+      var tx = cx + (Math.random() * 130 - 65) - sx;
+      var ty = cy + (Math.random() * 100 - 50) - sy;
+      try {
+        d.animate([
+          { transform: "translate(0,0) scale(.6)", opacity: 1 },
+          { transform: "translate(" + tx.toFixed(0) + "px," + ty.toFixed(0) + "px) scale(1)", opacity: .2 }
+        ], { duration: 340 + i * 18, easing: "cubic-bezier(.3,.6,.6,1)", fill: "forwards" });
+      } catch (e) {}
+      setTimeout(function () { if (d.parentNode) d.remove(); }, 540);
+    })(i);
+  }
+  setTimeout(spawnSplat, 200);
+}
+
+function spawnSplat() {
+  var s = document.createElement("div");
+  s.className = "waterSplat";
+  document.body.appendChild(s);
+  setTimeout(function () { s.classList.add("out"); }, 3000);
+  setTimeout(function () { if (s.parentNode) s.remove(); }, 3660);
+}
+
+function inkOptions(zone) {
+  var cards = [].slice.call(document.querySelectorAll("#page-quiz .option-card"));
+  if (!cards.length) return;
+  var start = zone % cards.length;
+  cards.forEach(function (card, i) {
+    if (card.classList.contains("inking") || card.classList.contains("restoring")) return;
+    var txt = card.textContent;
+    if (!txt) return;
+    card._invHtml = card.innerHTML;
+    var rel = (i - start + cards.length) % cards.length;
+    var delay = rel * 0.22;
+    var drip = "";
+    for (var k = 0; k < 2; k++) {
+      drip += '<i class="ink-drip" style="--dLeft:' + (14 + Math.random() * 62).toFixed(0) + '%;--dTop:' +
+        (18 + Math.random() * 44).toFixed(0) + '%;--dH:' + (32 + Math.random() * 42).toFixed(0) + 'px;--dDelay:' +
+        (delay + 0.5 + k * 0.25).toFixed(2) + 's"></i>';
+    }
+    card.innerHTML = '<span class="ink-orig">' + invEsc(txt) + '</span>' +
+      '<span class="ink-flow" aria-hidden="true">' + invEsc(txt) + '</span>' +
+      '<span class="ink-pool"></span>' + drip;
+    card.style.setProperty("--inkDelay", delay.toFixed(2) + "s");
+    card.classList.add("inking");
+  });
+}
+
+function restoreOptions() {
+  var cards = [].slice.call(document.querySelectorAll("#page-quiz .option-card"));
+  cards.forEach(function (card) {
+    if (!card.classList.contains("inking")) return;
+    card.classList.remove("inking");
+    card.classList.add("restoring");
+  });
+}
+
+function clearInk() {
+  var cards = [].slice.call(document.querySelectorAll(".option-card"));
+  cards.forEach(function (card) {
+    if (card._invHtml == null) return;
+    var html = card._invHtml;
+    card.classList.remove("inking", "restoring");
+    card.innerHTML = html;
+    card._invHtml = null;
+    card.style.removeProperty("--inkDelay");
+  });
+}
+
+function showInvProps(w) {
+  var layer = document.getElementById("petLayer");
+  if (!layer || !w) return;
+  var r = w.getBoundingClientRect();
+  var d = document.createElement("div");
+  d.id = "invProps";
+  d.style.left = Math.max(6, r.left - 86).toFixed(0) + "px";
+  d.style.top = Math.max(6, r.top - 54).toFixed(0) + "px";
+  d.innerHTML = '<div class="inv-brush">' + BRUSH_SVG + '</div><div class="inv-bucket">' + BUCKET_SVG + '</div>';
+  layer.appendChild(d);
+  setTimeout(function () { if (d.parentNode) d.classList.add("show"); }, 20);
+}
+function hideInvProps() {
+  var d = document.getElementById("invProps");
+  if (!d) return;
+  d.classList.remove("show");
+  setTimeout(function () { if (d.parentNode) d.remove(); }, 420);
+}
+
+function playWaterGun() {
+  if (!invOn || invBusy) return;
+  var w = document.getElementById("petWrap");
+  var temp = false;
+  if (!w || w.hidden) {
+    spawnPet();
+    w = document.getElementById("petWrap");
+    if (!w) return;
+    w.hidden = false;
+    temp = true;
+  }
+  invBusy = true;
+  sceneBusy = true;
+  var token = ++invToken;
+  w.classList.remove("bob", "roll", "roar");
+  var gun = document.getElementById("petGun");
+  if (gun) gun.classList.add("show");
+  petSay(["呲——", "接好了！", "给你洗洗字。"][Math.floor(Math.random() * 3)]);
+  var zone = pickInvZone();
+  setTimeout(function () { if (token === invToken) shootWater(w); }, 260);
+  setTimeout(function () { if (token === invToken) inkOptions(zone); }, 760);
+  setTimeout(function () { if (token === invToken) showInvProps(w); }, 5600);
+  setTimeout(function () { if (token === invToken) restoreOptions(); }, 6350);
+  setTimeout(function () {
+    if (token !== invToken) return;
+    clearInk();
+    hideInvProps();
+    if (gun) gun.classList.remove("show");
+    invBusy = false;
+    sceneBusy = false;
+    if (petOn) w.classList.add("bob");
+    else if (temp) w.hidden = true;
+  }, 10000);
+}
+
 function startPetLoops() {
   stopPetLoops();
   petLoopTimer = setInterval(function () {
@@ -2046,6 +2412,20 @@ function initQuizIdle() {
   if (sw) { sw.classList.toggle("on", on); sw.setAttribute("aria-checked", on ? "true" : "false"); }
   if (on) { spawnPet(); startPetLoops(); }
   initQuizIdle();
+})();
+
+(function initInv() {
+  loadInv();
+  var sw = document.getElementById("invSwitch");
+  if (sw) { sw.classList.toggle("on", invOn); sw.setAttribute("aria-checked", invOn ? "true" : "false"); }
+  var q = document.getElementById("page-quiz");
+  if (q) {
+    new MutationObserver(function () {
+      if (q.classList.contains("active")) invLast = Date.now();
+    }).observe(q, { attributes: true, attributeFilter: ["class"] });
+  }
+  invLast = Date.now();
+  startInvLoop();
 })();
 </script>
 <script src="fluid.js"></script>
