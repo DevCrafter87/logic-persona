@@ -4,7 +4,7 @@
         <meta charset="UTF-8"> 
         <meta name="viewport" content="width=device-width,initial-scale=1.0"> 
         <title>语言逻辑风格测试</title> 
-        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> 
+        <script src="chart.umd.js"></script> 
         <style>
 /* ---------- 原有样式不变，仅新增 .loading-spinner ---------- */
 *{margin:0;padding:0;box-sizing:border-box}
@@ -104,9 +104,69 @@ body{background:#120414;color:#fff;font-family:-apple-system,"PingFang SC","Micr
 .cancel-btn{width:100%;padding:12px;border:none;background:transparent;color:#666;font-size:14px;cursor:pointer;margin-top:8px}
 .loading-spinner{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .6s linear infinite;vertical-align:middle;margin-right:6px}
 @keyframes spin{to{transform:rotate(360deg)}}
+
+/* ================= SCI-FI 主题覆盖 ================= */
+:root{--cy:#3ef2ff;--mg:#ff2e88;--bg:#04070f;--ink:#dff3ff}
+body{background:var(--bg);color:var(--ink)}
+/* 背景层：透视网格 + 双色光晕 + 扫描线 */
+.fx-bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.fx-bg i{position:absolute;display:block}
+.fx-grid{inset:-60%;background-image:linear-gradient(rgba(62,242,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(62,242,255,.07) 1px,transparent 1px);background-size:46px 46px;transform:perspective(700px) rotateX(60deg);transform-origin:50% 0;animation:gridMove 16s linear infinite}
+@keyframes gridMove{to{background-position:0 46px,46px 0}}
+.fx-glow{width:72vw;height:72vw;border-radius:50%;filter:blur(90px);opacity:.3}
+.fx-glow.a{left:-22vw;top:-18vw;background:radial-gradient(circle,#0b6cff,transparent 65%)}
+.fx-glow.b{right:-26vw;bottom:-22vw;background:radial-gradient(circle,#ff2e88,transparent 65%)}
+.fx-scan{inset:0;background:repeating-linear-gradient(180deg,rgba(255,255,255,.022) 0 1px,transparent 1px 3px)}
+/* 标题 */
+.logo{color:var(--cy);text-shadow:0 0 20px rgba(62,242,255,.55);letter-spacing:4px}
+.subtitle{color:#7f9ab5;letter-spacing:6px}
+.result-header,.char-name{color:var(--cy);text-shadow:0 0 22px rgba(62,242,255,.5)}
+.char-sub,.char-info{color:#7f9ab5}
+.anec-head{color:var(--cy)}
+/* 首页按钮 */
+.home-btn{border-radius:4px;letter-spacing:2px}
+.btn-main{background:linear-gradient(100deg,rgba(62,242,255,.2),rgba(255,46,136,.28));border:1px solid var(--cy);color:#eafcff;box-shadow:0 0 22px rgba(62,242,255,.22),inset 0 0 18px rgba(62,242,255,.12)}
+.btn-detail{background:rgba(255,46,136,.08);border:1px solid var(--mg)}
+.btn-history{background:rgba(255,255,255,.04);border:1px solid rgba(62,242,255,.25);color:#9fc3d8}
+/* 答题 */
+.option-card{border:1px solid rgba(62,242,255,.32);background:rgba(10,22,38,.5);border-radius:4px;color:#cfe6f5}
+.option-card:hover,.option-card.selected{background:linear-gradient(100deg,rgba(62,242,255,.22),rgba(255,46,136,.18));border-color:var(--cy);color:#fff;box-shadow:0 0 18px rgba(62,242,255,.25)}
+#progressFill{background:linear-gradient(90deg,var(--cy),var(--mg));box-shadow:0 0 12px rgba(62,242,255,.6)}
+.quiz-counter{color:#7f9ab5;font-family:Consolas,monospace;letter-spacing:2px}
+.question-title{color:#eafcff}
+/* 玻璃拟态卡片 + HUD 切角 */
+.analysis-box,.anec-box,.works-box{position:relative;background:rgba(10,22,38,.55);border:1px solid rgba(62,242,255,.22);border-radius:4px;color:#c6dcee}
+.analysis-box::before,.anec-box::before{content:"";position:absolute;left:-1px;top:-1px;width:14px;height:14px;border-left:2px solid var(--cy);border-top:2px solid var(--cy)}
+.analysis-box::after,.anec-box::after{content:"";position:absolute;right:-1px;bottom:-1px;width:14px;height:14px;border-right:2px solid var(--mg);border-bottom:2px solid var(--mg)}
+.quote-card{background:rgba(10,22,38,.55);border:1px solid rgba(62,242,255,.18);border-left:3px solid var(--cy);border-radius:4px;color:#b9d2e4}
+.quote-card .q-text{color:#d6ecff}
+.anec-item{border-bottom:1px dashed rgba(62,242,255,.18)}
+.anec-title{color:#8ff4ff}
+.anec-line{color:#b9d2e4}
+.anec-line b{color:var(--mg)}
+.an-label{color:var(--cy);border-color:rgba(62,242,255,.5)}
+.works-box strong{color:var(--cy)}
+/* 肖像卡：深色 HUD 相框 */
+.portrait-card{background:#0b1420;border:1px solid rgba(62,242,255,.35);box-shadow:0 0 26px rgba(62,242,255,.18);transform:rotate(-1.2deg)}
+/* 结果页其他 */
+.tag{background:rgba(62,242,255,.1);border:1px solid rgba(62,242,255,.3);border-radius:3px;color:#9fe9ff}
+.action-main{background:linear-gradient(100deg,var(--cy),var(--mg));color:#04121a;border-radius:4px}
+.action-outline{border:1px solid var(--cy);color:var(--cy);border-radius:4px}
+.sim-box{background:rgba(62,242,255,.07);border-color:rgba(62,242,255,.3);color:#b6ecff;border-radius:4px}
+.sim-box h4{color:var(--cy)}
+.sim-box.diff{background:rgba(255,46,136,.07);border-color:rgba(255,46,136,.35);color:#ffc0d8}
+.sim-box.diff h4{color:var(--mg)}
+/* 历史 / 弹窗 / 提示条 */
+.history-item{background:rgba(10,22,38,.55);border-left:3px solid var(--cy);border-radius:4px}
+.history-name{color:var(--cy)}
+.modal-content{background:rgba(8,16,28,.96);border:1px solid var(--cy);border-radius:6px}
+.modal-content h3{color:var(--cy)}
+.tip-bar{background:rgba(62,242,255,.07);border-color:rgba(62,242,255,.3);color:#9fe9ff}
+.unlock-btn{background:linear-gradient(100deg,var(--cy),var(--mg));color:#04121a;border-radius:4px}
 </style> 
     </head> 
     <body> 
+        <div class="fx-bg"><i class="fx-grid"></i><i class="fx-glow a"></i><i class="fx-glow b"></i><i class="fx-scan"></i></div>
         <div id="page-home" class="page active"> 
             <div class="tip-bar" id="tipBar">
                 建议在 <b>B站</b> 或 <b>抖音</b> 内打开本页面，方便保存结果与解锁详细版。
@@ -845,16 +905,16 @@ function drawChart(norm) {
         labels: DIMENSIONS.map(function(d){ return d.label; }),
         datasets: [{
           data: DIMENSIONS.map(function(d){ return norm[d.key]; }),
-          backgroundColor: "rgba(255,20,147,0.2)",
-          borderColor: "#ff1493",
-          pointBackgroundColor: "#ff1493",
+          backgroundColor: "rgba(62,242,255,0.18)",
+          borderColor: "#3ef2ff",
+          pointBackgroundColor: "#ff2e88",
           borderWidth: 2
         }]
       },
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        scales: { r: { min: 0, max: 100, angleLines: { color: "rgba(255,255,255,0.15)" }, grid: { color: "rgba(255,255,255,0.15)" }, pointLabels: { color: "#fff", font: { size: 13 } }, ticks: { display: false, stepSize: 25 } } },
+        scales: { r: { min: 0, max: 100, angleLines: { color: "rgba(62,242,255,0.18)" }, grid: { color: "rgba(62,242,255,0.18)" }, pointLabels: { color: "#bfe9ff", font: { size: 13 } }, ticks: { display: false, stepSize: 25 } } },
         plugins: { legend: { display: false } }
       }
     });
@@ -1018,10 +1078,32 @@ initApp();
 .mp-req-row button{flex:1;padding:7px;border-radius:8px;border:none;font-size:12px;cursor:pointer}
 #mpReqCancel{background:rgba(255,255,255,.1);color:#bbb}
 #mpReqSend{background:linear-gradient(135deg,#ff1493,#a020a0);color:#fff}
+/* 播放器 sci-fi 配色 */
+.mp-fab{background:linear-gradient(135deg,#3ef2ff,#ff2e88);color:#04121a;box-shadow:0 0 22px rgba(62,242,255,.5)}
+.mp-fab.playing{animation:mpPulse2 2s infinite}
+@keyframes mpPulse2{0%,100%{box-shadow:0 0 18px rgba(62,242,255,.45)}50%{box-shadow:0 0 30px rgba(62,242,255,.9)}}
+.mp-panel{background:rgba(6,14,26,.95);border:1px solid rgba(62,242,255,.35);border-radius:6px}
+.mp-now{color:#8ff4ff}
+.mp-item{color:#c6dcee;border-radius:3px}
+.mp-item:hover{background:rgba(62,242,255,.1)}
+.mp-item.active{background:rgba(62,242,255,.18);color:#eafcff}
+.mp-item .mp-artist{color:#7f9ab5}
+.mp-item .mp-artist.miss{color:#ff2e88}
+.mp-item > span:first-child{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mp-item .mp-artist{white-space:nowrap}
+.mp-ctl{color:#3ef2ff}
+.mp-hint{font-size:10px;color:#6f8296;line-height:1.6;margin-bottom:8px}
+.mp-push-card{background:rgba(62,242,255,.1);border-color:rgba(62,242,255,.35)}
+.mp-push-label{color:#8ff4ff}
+.mp-like{border-color:rgba(62,242,255,.6);color:#8ff4ff}
+.mp-like.done{background:rgba(62,242,255,.3);color:#04121a;border-color:#3ef2ff}
+.mp-req-btn{border-color:rgba(62,242,255,.45);color:#8ff4ff}
+#mpReqSend{background:linear-gradient(135deg,#3ef2ff,#ff2e88);color:#04121a}
 </style>
 <div class="mp">
   <div class="mp-panel" id="mpPanel">
     <div class="mp-now" id="mpNow">选择一首开始播放</div>
+    <div class="mp-hint">点歌名导入本地音频（存在本机，不上传）</div>
     <div class="mp-push" id="mpPush"></div>
     <div class="mp-list" id="mpList"></div>
     <div class="mp-ctl">
@@ -1042,13 +1124,19 @@ initApp();
   <button class="mp-fab" id="mpFab" title="音乐">♪</button>
 </div>
 <audio id="mpAudio" preload="none" loop></audio>
+<input type="file" id="mpFile" accept="audio/*" style="display:none">
 <script>
-/* 曲库：加歌只需在这里加一行，音频放 audio/ 目录 */
+/* 曲库：s 为空表示需要导入本地音频；导入后存 IndexedDB，刷新不丢 */
 var PLAYLIST = [
-  {t:"Gymnopédie No.2", a:"Satie", s:"audio/satie-gymnopedie-no2.mp3"},
-  {t:"Gnossienne No.2", a:"Satie", s:"audio/satie-gnossienne.mp3"},
-  {t:"夜曲 Op.27 No.1", a:"Chopin", s:"audio/chopin-nocturne.mp3"},
-  {t:"月光奏鸣曲 Ⅱ", a:"Beethoven", s:"audio/beethoven-moonlight.mp3"}
+  {t:"花开时节", a:"吴佳颖", s:""},
+  {t:"夜、萤火虫和你", a:"Aniface", s:""},
+  {t:"夏恋", a:"Otokaze", s:""},
+  {t:"Memories", a:"Tra$h", s:""},
+  {t:"Escape This Moment", a:"Lightscape", s:""},
+  {t:"Wake", a:"LT", s:""},
+  {t:"我们", a:"乐柠组合", s:""},
+  {t:"Beijing", a:"接个吻，开一枪", s:""},
+  {t:"China-X", a:"徐梦圆", s:""}
 ];
 var mpIdx = -1;
 var mpAudio = document.getElementById("mpAudio");
@@ -1061,8 +1149,10 @@ function mpRender() {
   PLAYLIST.forEach(function (item, i) {
     var d = document.createElement("div");
     d.className = "mp-item" + (i === mpIdx ? " active" : "");
-    d.innerHTML = "<span>" + (i === mpIdx ? "♪ " : "") + item.t + "</span><span class=\"mp-artist\">" + item.a + "</span>";
-    d.onclick = function () { mpPlay(i); };
+    var has = !!item.s;
+    d.innerHTML = "<span>" + (i === mpIdx ? "♪ " : "") + item.t + "</span>" +
+      "<span class=\"mp-artist" + (has ? "" : " miss") + "\">" + item.a + (has ? "" : " · 待导入") + "</span>";
+    d.onclick = function () { has ? mpPlay(i) : mpImport(i); };
     box.appendChild(d);
   });
   document.getElementById("mpNow").innerText =
@@ -1072,6 +1162,7 @@ function mpRender() {
 }
 
 function mpPlay(i) {
+  if (!PLAYLIST[i] || !PLAYLIST[i].s) { mpImport(i); return; }
   if (i === mpIdx) { mpAudio.paused ? mpAudio.play() : mpAudio.pause(); mpRender(); return; }
   mpIdx = i;
   mpAudio.src = PLAYLIST[i].s;
@@ -1083,22 +1174,92 @@ mpFab.onclick = function () {
   mpPanel.classList.toggle("open");
   if (mpPanel.classList.contains("open")) {
     maybePush();
-    if (mpIdx < 0 && PLAYLIST.length) mpPlay(0);
+    if (mpIdx < 0) {
+      var f = -1;
+      for (var z = 0; z < PLAYLIST.length; z++) { if (PLAYLIST[z].s) { f = z; break; } }
+      if (f >= 0) mpPlay(f);
+    }
   }
 };
 document.getElementById("mpPlay").onclick = function () {
-  if (mpIdx < 0) { if (PLAYLIST.length) mpPlay(0); return; }
+  if (mpIdx < 0) { mpStep(1); return; }
   mpAudio.paused ? mpAudio.play() : mpAudio.pause();
   mpRender();
 };
-document.getElementById("mpPrev").onclick = function () {
-  if (PLAYLIST.length) mpPlay((mpIdx - 1 + PLAYLIST.length) % PLAYLIST.length);
-};
-document.getElementById("mpNext").onclick = function () {
-  if (PLAYLIST.length) mpPlay((mpIdx + 1) % PLAYLIST.length);
-};
+document.getElementById("mpPrev").onclick = function () { mpStep(-1); };
+document.getElementById("mpNext").onclick = function () { mpStep(1); };
 mpAudio.addEventListener("play", mpRender);
 mpAudio.addEventListener("pause", mpRender);
+
+/* ---------- 本地音频导入（IndexedDB 持久化，不上传服务器） ---------- */
+var mpDB = null;
+function idb() {
+  return new Promise(function (res, rej) {
+    if (mpDB) return res(mpDB);
+    if (!window.indexedDB) return rej("no idb");
+    var r = indexedDB.open("mp-audio", 1);
+    r.onupgradeneeded = function () { r.result.createObjectStore("files"); };
+    r.onsuccess = function () { mpDB = r.result; res(mpDB); };
+    r.onerror = function () { rej(r.error); };
+  });
+}
+function idbSet(k, v) {
+  return idb().then(function (db) {
+    return new Promise(function (res) {
+      var tx = db.transaction("files", "readwrite");
+      tx.objectStore("files").put(v, k);
+      tx.oncomplete = res; tx.onerror = res; tx.onabort = res;
+    });
+  }).catch(function () {});
+}
+function idbAll() {
+  return idb().then(function (db) {
+    return new Promise(function (res) {
+      var out = {};
+      var rq = db.transaction("files", "readonly").objectStore("files").openCursor();
+      rq.onsuccess = function () {
+        var c = rq.result;
+        if (c) { out[c.key] = c.value; c.continue(); } else res(out);
+      };
+      rq.onerror = function () { res(out); };
+    });
+  }).catch(function () { return {}; });
+}
+
+var mpPending = -1;
+function mpImport(i) {
+  mpPending = i;
+  document.getElementById("mpFile").click();
+}
+document.getElementById("mpFile").onchange = function () {
+  var f = this.files && this.files[0];
+  this.value = "";
+  if (!f || mpPending < 0) return;
+  var i = mpPending;
+  mpPending = -1;
+  mpIdx = -1;
+  PLAYLIST[i].s = URL.createObjectURL(f);
+  idbSet("song" + i, f);
+  mpPlay(i);
+};
+
+/* 上一首 / 下一首：跳过还没导入音频的歌 */
+function mpStep(dir) {
+  for (var n = 1; n <= PLAYLIST.length; n++) {
+    var j = (mpIdx + dir * n + PLAYLIST.length * 3) % PLAYLIST.length;
+    if (PLAYLIST[j] && PLAYLIST[j].s) { mpPlay(j); return; }
+  }
+}
+
+/* 页面加载时恢复本机已导入的音频 */
+idbAll().then(function (map) {
+  var changed = false;
+  for (var k in map) {
+    var i = parseInt(k.replace("song", ""), 10);
+    if (PLAYLIST[i] && map[k]) { PLAYLIST[i].s = URL.createObjectURL(map[k]); changed = true; }
+  }
+  if (changed) mpRender();
+});
 
 /* ============ 点歌池 ============
    填了 SB_URL / SB_KEY 就走 Supabase 共享，没填就退回本机 localStorage。
