@@ -983,5 +983,93 @@ async function initApp() {
 
 initApp();
 </script>  
+<!-- ============ 迷你音乐播放器 ============ -->
+<style>
+.mp{position:fixed;right:16px;bottom:16px;z-index:9999;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.mp-fab{width:52px;height:52px;border-radius:50%;border:none;background:linear-gradient(135deg,#ff1493,#a020a0);color:#fff;font-size:22px;cursor:pointer;box-shadow:0 6px 18px rgba(255,20,147,.45);display:flex;align-items:center;justify-content:center}
+.mp-fab:active{transform:scale(.92)}
+.mp-fab.playing{animation:mpPulse 2s infinite}
+@keyframes mpPulse{0%,100%{box-shadow:0 6px 18px rgba(255,20,147,.45)}50%{box-shadow:0 6px 26px rgba(255,20,147,.85)}}
+.mp-panel{width:min(300px,calc(100vw - 32px));background:rgba(20,12,28,.96);border:1px solid rgba(255,20,147,.35);border-radius:14px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.6);display:none}
+.mp-panel.open{display:block}
+.mp-now{font-size:12px;color:#ff9ecb;margin-bottom:8px;letter-spacing:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp-list{max-height:220px;overflow-y:auto;margin-bottom:10px}
+.mp-item{display:flex;justify-content:space-between;gap:8px;padding:9px 10px;border-radius:8px;font-size:13px;color:#ddd;cursor:pointer;line-height:1.4}
+.mp-item:hover{background:rgba(255,255,255,.08)}
+.mp-item.active{background:rgba(255,20,147,.22);color:#fff}
+.mp-item .mp-artist{color:#8a7f92;font-size:11px;flex:0 0 auto}
+.mp-ctl{display:flex;justify-content:center;gap:18px;color:#ff69b4}
+.mp-ctl button{background:none;border:none;color:inherit;font-size:18px;cursor:pointer;padding:2px 6px}
+@media (min-width:820px){.mp{right:26px;bottom:26px}.mp-fab{width:58px;height:58px;font-size:24px}}
+</style>
+<div class="mp">
+  <div class="mp-panel" id="mpPanel">
+    <div class="mp-now" id="mpNow">选择一首开始播放</div>
+    <div class="mp-list" id="mpList"></div>
+    <div class="mp-ctl">
+      <button id="mpPrev" title="上一首">⏮</button>
+      <button id="mpPlay" title="播放/暂停">▶</button>
+      <button id="mpNext" title="下一首">⏭</button>
+    </div>
+  </div>
+  <button class="mp-fab" id="mpFab" title="音乐">♪</button>
+</div>
+<audio id="mpAudio" preload="none" loop></audio>
+<script>
+/* 曲库：加歌只需在这里加一行，音频放 audio/ 目录 */
+var PLAYLIST = [
+  {t:"Gymnopédie No.2", a:"Satie", s:"audio/satie-gymnopedie-no2.mp3"},
+  {t:"Gnossienne No.2", a:"Satie", s:"audio/satie-gnossienne.mp3"},
+  {t:"夜曲 Op.27 No.1", a:"Chopin", s:"audio/chopin-nocturne.mp3"},
+  {t:"月光奏鸣曲 Ⅱ", a:"Beethoven", s:"audio/beethoven-moonlight.mp3"}
+];
+var mpIdx = -1;
+var mpAudio = document.getElementById("mpAudio");
+var mpPanel = document.getElementById("mpPanel");
+var mpFab = document.getElementById("mpFab");
+
+function mpRender() {
+  var box = document.getElementById("mpList");
+  box.innerHTML = "";
+  PLAYLIST.forEach(function (item, i) {
+    var d = document.createElement("div");
+    d.className = "mp-item" + (i === mpIdx ? " active" : "");
+    d.innerHTML = "<span>" + (i === mpIdx ? "♪ " : "") + item.t + "</span><span class=\"mp-artist\">" + item.a + "</span>";
+    d.onclick = function () { mpPlay(i); };
+    box.appendChild(d);
+  });
+  document.getElementById("mpNow").innerText =
+    mpIdx >= 0 ? (PLAYLIST[mpIdx].t + " · " + PLAYLIST[mpIdx].a) : "选择一首开始播放";
+  document.getElementById("mpPlay").innerText = (mpIdx >= 0 && !mpAudio.paused) ? "⏸" : "▶";
+  mpFab.classList.toggle("playing", mpIdx >= 0 && !mpAudio.paused);
+}
+
+function mpPlay(i) {
+  if (i === mpIdx) { mpAudio.paused ? mpAudio.play() : mpAudio.pause(); mpRender(); return; }
+  mpIdx = i;
+  mpAudio.src = PLAYLIST[i].s;
+  mpAudio.play().catch(function () {});
+  mpRender();
+}
+
+mpFab.onclick = function () {
+  mpPanel.classList.toggle("open");
+  if (mpPanel.classList.contains("open") && mpIdx < 0 && PLAYLIST.length) mpPlay(0);
+};
+document.getElementById("mpPlay").onclick = function () {
+  if (mpIdx < 0) { if (PLAYLIST.length) mpPlay(0); return; }
+  mpAudio.paused ? mpAudio.play() : mpAudio.pause();
+  mpRender();
+};
+document.getElementById("mpPrev").onclick = function () {
+  if (PLAYLIST.length) mpPlay((mpIdx - 1 + PLAYLIST.length) % PLAYLIST.length);
+};
+document.getElementById("mpNext").onclick = function () {
+  if (PLAYLIST.length) mpPlay((mpIdx + 1) % PLAYLIST.length);
+};
+mpAudio.addEventListener("play", mpRender);
+mpAudio.addEventListener("pause", mpRender);
+mpRender();
+</script>
     </body>
 </html>
