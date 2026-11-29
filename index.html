@@ -606,18 +606,45 @@ function calcMaxScores(qs) {
   return max;
 }
 
+/* 归一化：先按各维度满分算出达成率，再按本人分布拉伸到 8~95，
+   避免"每题只能拿一个维度的满分"导致所有分数被压扁在低分区。 */
 function normalize(scores, max) {
+  var raw = {}, k, mn = Infinity, mx = -Infinity;
+  for (k in scores) {
+    raw[k] = max[k] > 0 ? scores[k] / max[k] : 0;
+    if (raw[k] < mn) mn = raw[k];
+    if (raw[k] > mx) mx = raw[k];
+  }
   var out = {};
-  for (var k in scores) out[k] = max[k] > 0 ? Math.round(scores[k] / max[k] * 100) : 0;
+  if (mx - mn < 0.02) {                 // 各维度几乎持平，给中性值
+    for (k in raw) out[k] = 50;
+    return out;
+  }
+  for (k in raw) out[k] = Math.round(8 + (raw[k] - mn) / (mx - mn) * 87);
   return out;
 }
 
+/* 皮尔逊相关系数：只比较"形状"，不比较绝对高低 */
+function profileCorr(a, b) {
+  var n = 0, ma = 0, mb = 0, k;
+  for (k in a) { n++; ma += a[k]; mb += (b[k] || 0); }
+  if (!n) return 0;
+  ma /= n; mb /= n;
+  var num = 0, da = 0, db = 0;
+  for (k in a) {
+    var x = a[k] - ma, y = (b[k] || 0) - mb;
+    num += x * y; da += x * x; db += y * y;
+  }
+  if (da <= 0 || db <= 0) return 0;
+  return num / Math.sqrt(da * db);
+}
+
+/* 匹配：取与用户"维度形状"最相似的人物，而不是绝对分数最接近的 */
 function matchPersona(norm) {
-  var best = personas[0], bestDist = Infinity;
+  var best = personas[0], bestScore = -Infinity;
   for (var i = 0; i < personas.length; i++) {
-    var p = personas[i], d = 0;
-    for (var k in norm) d += Math.pow(norm[k] - p.vec[k], 2);
-    if (d < bestDist) { bestDist = d; best = p; }
+    var c = profileCorr(norm, personas[i].vec);
+    if (c > bestScore) { bestScore = c; best = personas[i]; }
   }
   return best;
 }
