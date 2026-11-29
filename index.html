@@ -1001,15 +1001,42 @@ initApp();
 .mp-ctl{display:flex;justify-content:center;gap:18px;color:#ff69b4}
 .mp-ctl button{background:none;border:none;color:inherit;font-size:18px;cursor:pointer;padding:2px 6px}
 @media (min-width:820px){.mp{right:26px;bottom:26px}.mp-fab{width:58px;height:58px;font-size:24px}}
+/* 点歌 + 随机推送 */
+.mp-push{margin-bottom:8px}
+.mp-push-card{background:rgba(255,20,147,.12);border:1px solid rgba(255,20,147,.35);border-radius:10px;padding:10px}
+.mp-push-label{font-size:10px;color:#ff9ecb;letter-spacing:1px;margin-bottom:6px}
+.mp-push-song{font-size:13px;color:#fff;line-height:1.5;margin-bottom:6px;word-break:break-all}
+.mp-push-song em{font-style:normal;color:#8a7f92;font-size:11px}
+.mp-like{background:none;border:1px solid rgba(255,20,147,.6);color:#ff9ecb;border-radius:14px;padding:3px 12px;font-size:12px;cursor:pointer}
+.mp-like.done{background:rgba(255,20,147,.35);color:#fff;border-color:#ff1493}
+.mp-req-btn{width:100%;margin-top:8px;background:none;border:1px dashed rgba(255,20,147,.45);color:#ff9ecb;border-radius:8px;padding:7px;font-size:12px;cursor:pointer}
+.mp-req{display:none;margin-top:8px;gap:6px;flex-direction:column}
+.mp-req.open{display:flex}
+.mp-req input{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:8px 10px;color:#eee;font-size:12px;outline:none;width:100%;box-sizing:border-box}
+.mp-req input::placeholder{color:#7a6f82}
+.mp-req-row{display:flex;gap:6px}
+.mp-req-row button{flex:1;padding:7px;border-radius:8px;border:none;font-size:12px;cursor:pointer}
+#mpReqCancel{background:rgba(255,255,255,.1);color:#bbb}
+#mpReqSend{background:linear-gradient(135deg,#ff1493,#a020a0);color:#fff}
 </style>
 <div class="mp">
   <div class="mp-panel" id="mpPanel">
     <div class="mp-now" id="mpNow">选择一首开始播放</div>
+    <div class="mp-push" id="mpPush"></div>
     <div class="mp-list" id="mpList"></div>
     <div class="mp-ctl">
       <button id="mpPrev" title="上一首">⏮</button>
       <button id="mpPlay" title="播放/暂停">▶</button>
       <button id="mpNext" title="下一首">⏭</button>
+    </div>
+    <button class="mp-req-btn" id="mpReqBtn">＋ 我也点一首</button>
+    <div class="mp-req" id="mpReq">
+      <input id="mpTitle" maxlength="40" placeholder="歌名">
+      <input id="mpArtist" maxlength="20" placeholder="作者（可不填）">
+      <div class="mp-req-row">
+        <button id="mpReqCancel">取消</button>
+        <button id="mpReqSend">提交</button>
+      </div>
     </div>
   </div>
   <button class="mp-fab" id="mpFab" title="音乐">♪</button>
@@ -1054,7 +1081,10 @@ function mpPlay(i) {
 
 mpFab.onclick = function () {
   mpPanel.classList.toggle("open");
-  if (mpPanel.classList.contains("open") && mpIdx < 0 && PLAYLIST.length) mpPlay(0);
+  if (mpPanel.classList.contains("open")) {
+    maybePush();
+    if (mpIdx < 0 && PLAYLIST.length) mpPlay(0);
+  }
 };
 document.getElementById("mpPlay").onclick = function () {
   if (mpIdx < 0) { if (PLAYLIST.length) mpPlay(0); return; }
@@ -1069,6 +1099,121 @@ document.getElementById("mpNext").onclick = function () {
 };
 mpAudio.addEventListener("play", mpRender);
 mpAudio.addEventListener("pause", mpRender);
+
+/* ============ 点歌池 ============
+   填了 SB_URL / SB_KEY 就走 Supabase 共享，没填就退回本机 localStorage。
+   换后端只需改这两个常量，其余逻辑不用动。 */
+var SB_URL = "";
+var SB_KEY = "";
+var PUSH_GAP = 10 * 60 * 1000;   // 每 10 分钟最多推送一次
+
+function sbOn() { return !!(SB_URL && SB_KEY); }
+function sbH() { return { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY, "Content-Type": "application/json" }; }
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+function localPool() { try { return JSON.parse(localStorage.getItem("mp_pool") || "[]"); } catch (e) { return []; } }
+function saveLocalPool(a) { try { localStorage.setItem("mp_pool", JSON.stringify(a.slice(0, 200))); } catch (e) {} }
+function likedList() { try { return JSON.parse(localStorage.getItem("mp_liked") || "[]"); } catch (e) { return []; } }
+
+function fetchPool() {
+  if (!sbOn()) return Promise.resolve(localPool());
+  return fetch(SB_URL + "/rest/v1/songs?select=id,title,artist,likes&limit=200", { headers: sbH() })
+    .then(function (r) { return r.ok ? r.json() : localPool(); })
+    .catch(function () { return localPool(); });
+}
+
+function submitSong(title, artist) {
+  if (sbOn()) {
+    return fetch(SB_URL + "/rest/v1/songs", {
+      method: "POST", headers: sbH(),
+      body: JSON.stringify({ title: title, artist: artist, likes: 0 })
+    }).then(function (r) { return r.ok; }).catch(function () { return false; });
+  }
+  var a = localPool();
+  a.unshift({ id: "l" + Date.now(), title: title, artist: artist, likes: 0 });
+  saveLocalPool(a);
+  return Promise.resolve(true);
+}
+
+function likeSong(item, cb) {
+  var liked = likedList(), key = String(item.id);
+  if (liked.indexOf(key) >= 0) { cb(false, true); return; }
+  liked.push(key);
+  try { localStorage.setItem("mp_liked", JSON.stringify(liked)); } catch (e) {}
+  if (sbOn()) {
+    fetch(SB_URL + "/rest/v1/songs?id=eq." + encodeURIComponent(item.id), {
+      method: "PATCH", headers: sbH(),
+      body: JSON.stringify({ likes: (item.likes || 0) + 1 })
+    }).then(function (r) { cb(r.ok, false); }).catch(function () { cb(false, false); });
+    return;
+  }
+  var a = localPool();
+  for (var i = 0; i < a.length; i++) if (a[i].id === item.id) a[i].likes = (a[i].likes || 0) + 1;
+  saveLocalPool(a);
+  cb(true, false);
+}
+
+/* 打开面板时触发：只要距上次超过 10 分钟，就必定推一首（随机挑） */
+function maybePush() {
+  var last = parseInt(localStorage.getItem("mp_lastPush") || "0", 10);
+  if (Date.now() - last < PUSH_GAP) return;
+  fetchPool().then(function (pool) {
+    if (!pool || !pool.length) return;
+    var pick = pool[Math.floor(Math.random() * pool.length)];
+    try { localStorage.setItem("mp_lastPush", String(Date.now())); } catch (e) {}
+    var liked = likedList().indexOf(String(pick.id)) >= 0;
+    var box = document.getElementById("mpPush");
+    box.innerHTML =
+      '<div class="mp-push-card">' +
+        '<div class="mp-push-label">随机推荐 · 有人想听</div>' +
+        '<div class="mp-push-song">《' + esc(pick.title) + '》 <em>' + esc(pick.artist || "佚名") + '</em></div>' +
+        '<button class="mp-like' + (liked ? " done" : "") + '" id="mpLikeBtn">' +
+          (liked ? "♥ 已赞 " : "♡ 点赞 ") + (pick.likes || 0) + '</button>' +
+      '</div>';
+    var btn = document.getElementById("mpLikeBtn");
+    btn.onclick = function () {
+      if (btn.className.indexOf("done") >= 0) return;
+      likeSong(pick, function (ok, dup) {
+        if (dup) { btn.className = "mp-like done"; return; }
+        if (ok) {
+          pick.likes = (pick.likes || 0) + 1;
+          btn.className = "mp-like done";
+          btn.innerText = "♥ 已赞 " + pick.likes;
+        }
+      });
+    };
+  });
+}
+
+document.getElementById("mpReqBtn").onclick = function () {
+  document.getElementById("mpReq").classList.add("open");
+  document.getElementById("mpTitle").focus();
+};
+document.getElementById("mpReqCancel").onclick = function () {
+  document.getElementById("mpReq").classList.remove("open");
+  document.getElementById("mpTitle").value = "";
+  document.getElementById("mpArtist").value = "";
+};
+document.getElementById("mpReqSend").onclick = function () {
+  var t = document.getElementById("mpTitle").value.trim();
+  var a = document.getElementById("mpArtist").value.trim();
+  if (!t) { document.getElementById("mpTitle").focus(); return; }
+  var btn = this;
+  btn.disabled = true;
+  btn.innerText = "提交中…";
+  submitSong(t, a).then(function (ok) {
+    btn.disabled = false;
+    btn.innerText = "提交";
+    if (ok) {
+      document.getElementById("mpTitle").value = "";
+      document.getElementById("mpArtist").value = "";
+      document.getElementById("mpReq").classList.remove("open");
+      document.getElementById("mpReqBtn").innerText = "✓ 已提交，感谢点歌";
+    } else {
+      btn.innerText = "失败，重试";
+    }
+  });
+};
+
 mpRender();
 </script>
     </body>
