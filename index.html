@@ -143,6 +143,67 @@ body{background:#120414;color:#fff;font-family:-apple-system,"PingFang SC","Micr
   filter:saturate(1.65) contrast(1.08)}
 @media (max-width:760px){.option-card::before{background-position:center,0% var(--optpos,0%)}}
 
+/* ============ 实验模式 / 桌面养宠 ============ */
+.btn-exp{background:linear-gradient(135deg,#0fb5a6,#43dcc4);color:#06231f;border-left:10px solid var(--teal)}
+#page-home .home-btn{position:relative;overflow:visible}
+#page-home .home-btn[data-tip]:hover::after{content:attr(data-tip);position:absolute;left:0;right:0;top:calc(100% + 10px);z-index:30;
+  background:rgba(24,20,30,.96);color:#ffe9f0;font-size:12.5px;font-weight:400;line-height:1.7;letter-spacing:0;
+  padding:12px 14px;border-radius:12px;text-align:left;box-shadow:0 14px 30px rgba(0,0,0,.5);border:1px solid rgba(255,59,107,.35)}
+#page-exp .quiz-back,#page-exp .quiz-counter{color:#3a2f3d}
+#page-exp .exp-head{margin:14px 0 20px}
+.exp-title{font-size:26px;color:#1c1a22;letter-spacing:2px;text-shadow:0 1px 0 rgba(255,255,255,.55)}
+.exp-sub{font-size:13px;color:#4a3f4e;margin-top:8px;line-height:1.7;text-shadow:0 1px 0 rgba(255,255,255,.4)}
+.exp-list{display:flex;flex-direction:column;gap:14px}
+.exp-item{background:rgba(246,239,230,.95);border-radius:16px;padding:16px 18px;box-shadow:0 12px 28px rgba(0,0,0,.32)}
+.exp-item.locked{background:rgba(246,239,230,.72);box-shadow:0 8px 18px rgba(0,0,0,.22)}
+.exp-row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.exp-name{font-size:17px;font-weight:700;color:#1c1a22;letter-spacing:1px}
+.exp-desc{font-size:12.5px;color:#6b5f6e;margin-top:6px;line-height:1.65;max-width:560px}
+.exp-badge{font-size:12px;color:#8a7f92;border:1px dashed #b3a6b8;border-radius:20px;padding:4px 12px;white-space:nowrap}
+/* 开关：关=只露一双眼睛，开=从左滑到右 */
+.switch{position:relative;width:88px;height:44px;border-radius:22px;background:#2b2334;cursor:pointer;flex:0 0 auto;
+  transition:background .45s ease;box-shadow:inset 0 3px 9px rgba(0,0,0,.55)}
+.switch.on{background:linear-gradient(90deg,#ff3b6b,#ffb03a)}
+.sw-knob{position:absolute;top:4px;left:4px;width:36px;height:36px;border-radius:50%;
+  background:radial-gradient(circle at 34% 28%,#ffe89a,#ffc32e 68%,#e8a400);
+  transition:left .46s cubic-bezier(.34,1.56,.64,1);box-shadow:0 3px 9px rgba(0,0,0,.45)}
+.switch.on .sw-knob{left:48px}
+.sw-eyes{position:absolute;left:50px;top:19px;display:flex;gap:6px;transition:opacity .25s}
+.sw-eyes i{width:5px;height:7px;border-radius:50%;background:#171320;display:block;animation:swBlink 4.2s infinite}
+.switch.on .sw-eyes{opacity:0}
+@keyframes swBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.15)}}
+/* 宠物列表 */
+.pet-panel{margin-top:14px;border-top:1px dashed rgba(28,26,34,.18);padding-top:14px}
+.pet-list{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.pet-card{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(255,255,255,.78);
+  border-radius:12px;padding:10px 12px;border:1px solid rgba(28,26,34,.08);cursor:pointer;transition:.2s}
+.pet-card:hover{border-color:rgba(255,59,107,.5);background:rgba(255,255,255,.95)}
+.pet-card .pn{font-size:14px;font-weight:700;color:#1c1a22}
+.pet-card .pm{font-size:11.5px;color:#7a6b7d;margin-top:4px;line-height:1.5;word-break:break-all}
+.pet-card .pt{font-size:11px;color:#a0899a;white-space:nowrap}
+.pet-add{width:100%;padding:12px;border-radius:12px;border:1px dashed #b3a6b8;background:rgba(0,0,0,.04);
+  color:#8b7f90;font-size:13px;cursor:not-allowed}
+.pet-note{font-size:11.5px;color:#7a6b7d;line-height:1.7;margin-top:8px}
+/* 桌面悬浮宠物 */
+#petLayer{position:fixed;inset:0;pointer-events:none;z-index:60}
+#petWrap{position:absolute;left:auto;right:22px;top:auto;bottom:96px;width:88px;height:88px;
+  pointer-events:auto;cursor:grab;user-select:none;touch-action:none;transition:transform .35s ease}
+#petWrap:active{cursor:grabbing}
+#petWrap svg{width:100%;height:100%;display:block;filter:drop-shadow(0 10px 16px rgba(0,0,0,.45))}
+#petWrap.bob{animation:petBob 2.8s ease-in-out infinite}
+@keyframes petBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+#petWrap.roar{animation:petRoar .55s ease}
+@keyframes petRoar{0%{transform:scale(1)}35%{transform:scale(1.26) rotate(-6deg)}70%{transform:scale(.94) rotate(4deg)}100%{transform:scale(1)}}
+#petWrap.roll{animation:petRoll 1.05s ease}
+@keyframes petRoll{0%{transform:rotate(0)}100%{transform:rotate(720deg)}}
+#petBubble{position:absolute;left:50%;bottom:96%;transform:translateX(-50%);white-space:nowrap;
+  background:rgba(20,16,26,.92);color:#ffe6f0;font-size:12px;padding:6px 10px;border-radius:10px;
+  opacity:0;transition:opacity .25s;pointer-events:none}
+#petBubble.show{opacity:1}
+#petWire{position:absolute;right:-10px;top:38px;width:56px;height:28px;opacity:0;transform:translateX(22px);transition:.35s ease}
+#petWire.show{opacity:1;transform:translateX(0)}
+#petDark{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:70;transition:opacity .9s ease}
+
 /* ============ 杂志画 × 新拟态 主题 ============ */
 :root{--rose:#ff3b6b;--teal:#0fb5a6;--crim:#e0263c;--dusty:#d8a7b1;--paper:246,239,230;--ink:#1c1a22;--pa:.92}
 body{background:#070510;color:#f3ece2;font-family:Georgia,"Noto Serif SC","Songti SC","Microsoft YaHei",serif}
@@ -235,6 +296,8 @@ body{background:#070510;color:#f3ece2;font-family:Georgia,"Noto Serif SC","Songt
     <body> 
         <canvas id="fluid-canvas"></canvas>
         <div class="fx-fallback"></div>
+        <div id="petLayer"></div>
+        <div id="petDark"></div>
         <div id="page-home" class="page active"> 
             <div class="tip-bar" id="tipBar">
                 建议在 <b>B站</b> 或 <b>抖音</b> 内打开本页面，方便保存结果与解锁详细版。
@@ -243,11 +306,60 @@ body{background:#070510;color:#f3ece2;font-family:Georgia,"Noto Serif SC","Songt
                 <div class="logo">语言逻辑风格测试</div>
                 <div class="subtitle">测测你像谁</div>
             </div>
-            <button class="home-btn btn-main" onclick="startQuiz('simple')"><span>开启测试</span><span>→</span></button> 
-            <button class="home-btn btn-detail" onclick="tryDetail()"><span>详细测试</span><span class="lock-tag" id="lockTag">🔒 需关注</span></button> 
-            <button class="home-btn btn-history" onclick="showHistory()"><span>历史记录</span><span>→</span></button> 
-            <div class="home-footer">© 你的作者名</div> 
+            <button class="home-btn btn-main" data-tip="30 道表面题，大约 3 分钟。答完会得到八维语言逻辑雷达图、最接近的作家人格，以及你们之间的相似点和差异点。" onclick="startQuiz('simple')"><span>开启测试</span><span>→</span></button> 
+            <button class="home-btn btn-detail" data-tip="深度题版本，题目更细、维度更准。需要关注作者后解锁，解锁状态会记在本机。" onclick="tryDetail()"><span>详细测试</span><span class="lock-tag" id="lockTag">🔒 需关注</span></button> 
+            <button class="home-btn btn-history" data-tip="查看这台设备上保存过的测试结果，可以回看每一份画像，也可以单条删除或清空。" onclick="showHistory()"><span>历史记录</span><span>→</span></button> 
+            <button class="home-btn btn-exp" data-tip="不太正经的小实验区：宠物模式（桌面上养一只会闹脾气的小东西）、入侵模式（暂未开放）、以及一个留给下个想法的空位。" onclick="showExp()"><span>实验模式</span><span>LAB</span></button> 
+            <div class="home-footer">© 秋川</div> 
         </div> 
+
+        <div id="page-exp" class="page">
+            <div class="quiz-top">
+                <button class="quiz-back" onclick="showPage('page-home')">← 返回</button>
+                <div class="quiz-counter">LAB · 实验模式</div>
+            </div>
+            <div class="exp-head">
+                <div class="exp-title">实验模式</div>
+                <p class="exp-sub">这里放一些不太正经的小实验，随时可能改，也随时可能删。</p>
+            </div>
+            <div class="exp-list">
+                <div class="exp-item">
+                    <div class="exp-row">
+                        <div>
+                            <div class="exp-name">宠物模式</div>
+                            <div class="exp-desc">在桌面上养一只小东西。它会跟着你答题，被拖到任意位置；你拖太久不选，它会开始闹。</div>
+                        </div>
+                        <div class="switch" id="petSwitch" onclick="togglePet()" role="switch" aria-checked="false" title="开启 / 关闭宠物模式">
+                            <span class="sw-eyes" aria-hidden="true"><i></i><i></i></span>
+                            <span class="sw-knob"></span>
+                        </div>
+                    </div>
+                    <div class="pet-panel">
+                        <div class="pet-list" id="petList"></div>
+                        <button class="pet-add" id="petAdd" disabled>＋ 新增宠物（暂不可用）</button>
+                        <div class="pet-note">当前是纯静态站点，新增的宠物写不回你的存储库，所以先做成展示位并置灰；这一块之后会重新启用。</div>
+                    </div>
+                </div>
+                <div class="exp-item locked">
+                    <div class="exp-row">
+                        <div>
+                            <div class="exp-name">入侵模式</div>
+                            <div class="exp-desc">暂定。等你先见过宠物闹脾气，再聊这个。</div>
+                        </div>
+                        <span class="exp-badge">暂未开放</span>
+                    </div>
+                </div>
+                <div class="exp-item locked">
+                    <div class="exp-row">
+                        <div>
+                            <div class="exp-name">暂定</div>
+                            <div class="exp-desc">留给下一个想法。</div>
+                        </div>
+                        <span class="exp-badge">暂未开放</span>
+                    </div>
+                </div>
+            </div>
+        </div>
 
         <div id="page-quiz" class="page"> 
             <div class="quiz-top"> 
@@ -1523,6 +1635,246 @@ document.getElementById("mpReqSend").onclick = function () {
 })();
 
 mpRender();
+</script>
+<script>
+/* ============ 实验模式：宠物模式 ============ */
+var PET_ON_KEY = "exp_pet_on";
+var petOn = false, petsData = [], petIdleTimer = null, petLoopTimer = null, gagBusy = false, actx = null;
+
+var PET_SVG = '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+  '<ellipse cx="50" cy="60" rx="33" ry="29" fill="#ffd94a"/>' +
+  '<path d="M22 42 Q6 26 22 23 Q31 31 31 41 Z" fill="#ffe98a"/>' +
+  '<path d="M78 42 Q94 26 78 23 Q69 31 69 41 Z" fill="#ffe98a"/>' +
+  '<ellipse cx="38" cy="53" rx="9" ry="11" fill="#fff"/>' +
+  '<ellipse cx="62" cy="53" rx="9" ry="11" fill="#fff"/>' +
+  '<circle cx="39" cy="55" r="4.6" fill="#1c1a22"/>' +
+  '<circle cx="61" cy="55" r="4.6" fill="#1c1a22"/>' +
+  '<ellipse cx="50" cy="71" rx="7" ry="5" fill="#e8892e"/>' +
+  '<circle cx="27" cy="67" r="5" fill="#ffb3c7" opacity=".85"/>' +
+  '<circle cx="73" cy="67" r="5" fill="#ffb3c7" opacity=".85"/>' +
+  '<path d="M42 87 l-4 8 M58 87 l4 8" stroke="#e8892e" stroke-width="4" stroke-linecap="round"/></svg>';
+
+var WIRE_SVG = '<svg viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg">' +
+  '<path d="M2 20 C16 6,30 26,44 15" stroke="#161120" stroke-width="4" fill="none" stroke-linecap="round"/>' +
+  '<rect x="43" y="10" width="12" height="10" rx="3" fill="#2a2433"/>' +
+  '<rect x="55" y="13" width="5" height="2" fill="#8b7f90"/></svg>';
+
+function petDefaults() {
+  return [{ name: "奶龙", time: "内置 · 2026-11-30", src: "内置角色 · 市场形象（本地示意绘制）" }];
+}
+function loadPets() {
+  try { petsData = JSON.parse(localStorage.getItem("exp_pets") || "null"); } catch (e) { petsData = null; }
+  if (!petsData || !petsData.length) petsData = petDefaults();
+}
+function savePets() { try { localStorage.setItem("exp_pets", JSON.stringify(petsData)); } catch (e) {} }
+
+function showExp() { renderPets(); showPage("page-exp"); }
+
+function renderPets() {
+  var box = document.getElementById("petList");
+  if (!box) return;
+  box.innerHTML = "";
+  petsData.forEach(function (p, idx) {
+    var d = document.createElement("div");
+    d.className = "pet-card";
+    var left = document.createElement("div");
+    var n = document.createElement("div"); n.className = "pn"; n.textContent = p.name;
+    var m = document.createElement("div"); m.className = "pm";
+    m.textContent = "导入时间：" + p.time + "　源文件：" + p.src;
+    left.appendChild(n); left.appendChild(m);
+    var t = document.createElement("div"); t.className = "pt"; t.textContent = "角色 " + (idx + 1);
+    d.appendChild(left); d.appendChild(t);
+    d.onclick = function () {
+      var v = prompt("给这只宠物改个名字：", p.name);
+      if (v && v.trim()) { p.name = v.trim().slice(0, 16); savePets(); renderPets(); }
+    };
+    box.appendChild(d);
+  });
+}
+
+function ensureAudio() {
+  if (!actx) {
+    try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; }
+  }
+  if (actx.state === "suspended") actx.resume();
+  return actx;
+}
+function playLaugh() {
+  var ac = ensureAudio(); if (!ac) return;
+  var t0 = ac.currentTime;
+  for (var i = 0; i < 6; i++) {
+    var t = t0 + i * 0.17;
+    var o = ac.createOscillator(), g = ac.createGain(), f = ac.createBiquadFilter();
+    o.type = "square";
+    o.frequency.setValueAtTime(700 + Math.random() * 90, t);
+    o.frequency.exponentialRampToValueAtTime(300 + Math.random() * 60, t + 0.13);
+    f.type = "lowpass"; f.frequency.value = 1500 + Math.random() * 500;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.15, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.15);
+    o.connect(f); f.connect(g); g.connect(ac.destination);
+    o.start(t); o.stop(t + 0.16);
+  }
+}
+function playGrowl() {
+  var ac = ensureAudio(); if (!ac) return;
+  var t = ac.currentTime;
+  var o = ac.createOscillator(), g = ac.createGain(), f = ac.createBiquadFilter();
+  o.type = "sawtooth";
+  o.frequency.setValueAtTime(180, t);
+  o.frequency.exponentialRampToValueAtTime(85, t + 0.45);
+  f.type = "lowpass"; f.frequency.value = 900;
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(0.12, t + 0.04);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.5);
+  o.connect(f); f.connect(g); g.connect(ac.destination);
+  o.start(t); o.stop(t + 0.52);
+}
+
+function petSay(txt) {
+  var b = document.getElementById("petBubble");
+  if (!b) return;
+  b.textContent = txt; b.classList.add("show");
+  clearTimeout(b._t);
+  b._t = setTimeout(function () { b.classList.remove("show"); }, 1800);
+}
+
+function spawnPet() {
+  var layer = document.getElementById("petLayer");
+  if (!layer) return;
+  var old = document.getElementById("petWrap");
+  if (old) { old.hidden = false; return; }
+  var w = document.createElement("div");
+  w.id = "petWrap"; w.className = "bob";
+  w.innerHTML = PET_SVG + '<div id="petBubble"></div><div id="petWire">' + WIRE_SVG + "</div>";
+  layer.appendChild(w);
+  bindPetDrag(w);
+}
+function removePet() {
+  var w = document.getElementById("petWrap");
+  if (w) w.hidden = true;
+  stopPetLoops();
+  if (petIdleTimer) { clearTimeout(petIdleTimer); petIdleTimer = null; }
+}
+function bindPetDrag(w) {
+  var sx = 0, sy = 0, ox = 0, oy = 0, dragging = false;
+  w.addEventListener("pointerdown", function (e) {
+    dragging = true;
+    w.classList.remove("bob");
+    var r = w.getBoundingClientRect();
+    ox = r.left; oy = r.top;
+    w.style.left = ox + "px"; w.style.top = oy + "px";
+    w.style.right = "auto"; w.style.bottom = "auto";
+    sx = e.clientX; sy = e.clientY;
+    try { w.setPointerCapture(e.pointerId); } catch (err) {}
+    e.preventDefault();
+  });
+  w.addEventListener("pointermove", function (e) {
+    if (!dragging) return;
+    var nx = ox + (e.clientX - sx), ny = oy + (e.clientY - sy);
+    nx = Math.max(0, Math.min(window.innerWidth - 88, nx));
+    ny = Math.max(0, Math.min(window.innerHeight - 88, ny));
+    w.style.left = nx + "px"; w.style.top = ny + "px";
+  });
+  w.addEventListener("pointerup", function () {
+    dragging = false;
+    if (!gagBusy) w.classList.add("bob");
+  });
+}
+
+function togglePet() {
+  petOn = !petOn;
+  var sw = document.getElementById("petSwitch");
+  if (sw) { sw.classList.toggle("on", petOn); sw.setAttribute("aria-checked", petOn ? "true" : "false"); }
+  try { localStorage.setItem(PET_ON_KEY, petOn ? "1" : "0"); } catch (e) {}
+  if (petOn) {
+    ensureAudio(); playLaugh();
+    spawnPet(); startPetLoops();
+    petSay("醒了。");
+  } else {
+    removePet();
+  }
+}
+
+function petRiot() {
+  if (!petOn) return;
+  var w = document.getElementById("petWrap");
+  if (!w) return;
+  w.classList.remove("bob");
+  w.classList.add("roll");
+  playGrowl();
+  petSay(["选啊！我都等困了！", "你是不是不会？", "再看我一眼嘛"][Math.floor(Math.random() * 3)]);
+  setTimeout(function () { w.classList.remove("roll"); if (!gagBusy) w.classList.add("bob"); }, 1150);
+}
+
+function startGag() {
+  if (!petOn || gagBusy) return;
+  var w = document.getElementById("petWrap");
+  var wire = document.getElementById("petWire");
+  var dark = document.getElementById("petDark");
+  if (!w || !wire || !dark) return;
+  gagBusy = true;
+  w.classList.remove("bob", "roll", "roar");
+  petSay("嘿。");
+  setTimeout(function () { wire.classList.add("show"); petSay("这个……"); }, 1100);
+  setTimeout(function () { wire.classList.remove("show"); w.classList.add("roar"); playGrowl(); }, 2600);
+  setTimeout(function () { dark.style.opacity = "1"; }, 3200);
+  setTimeout(function () {
+    dark.style.opacity = "0";
+    gagBusy = false;
+    if (petOn) w.classList.add("bob");
+  }, 8200);
+}
+
+function startPetLoops() {
+  stopPetLoops();
+  petLoopTimer = setInterval(function () {
+    if (!petOn || gagBusy) return;
+    var w = document.getElementById("petWrap");
+    if (!w) return;
+    var r = Math.random();
+    if (r < 0.2) { startGag(); }
+    else if (r < 0.55) {
+      w.classList.add("roar"); playGrowl();
+      petSay(["哼！", "看我！", "别写了！"][Math.floor(Math.random() * 3)]);
+      setTimeout(function () { w.classList.remove("roar"); }, 620);
+    } else if (r < 0.82) {
+      w.classList.add("roll");
+      setTimeout(function () { w.classList.remove("roll"); }, 1100);
+    } else {
+      petSay("……");
+    }
+  }, 15000);
+}
+function stopPetLoops() { if (petLoopTimer) { clearInterval(petLoopTimer); petLoopTimer = null; } }
+
+function initQuizIdle() {
+  var q = document.getElementById("page-quiz");
+  if (!q) return;
+  new MutationObserver(function () {
+    if (!petOn || !q.classList.contains("active")) return;
+    if (document.querySelector("#page-quiz .option-card.selected")) return;
+    if (petIdleTimer) clearTimeout(petIdleTimer);
+    petIdleTimer = setTimeout(petRiot, 45000);
+  }).observe(q, { childList: true, subtree: true });
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (t && t.closest && t.closest(".option-card") && petIdleTimer) {
+      clearTimeout(petIdleTimer); petIdleTimer = null;
+    }
+  }, true);
+}
+
+(function initPet() {
+  loadPets(); renderPets();
+  var on = false;
+  try { on = localStorage.getItem(PET_ON_KEY) === "1"; } catch (e) {}
+  petOn = on;
+  var sw = document.getElementById("petSwitch");
+  if (sw) { sw.classList.toggle("on", on); sw.setAttribute("aria-checked", on ? "true" : "false"); }
+  if (on) { spawnPet(); startPetLoops(); }
+  initQuizIdle();
+})();
 </script>
 <script src="fluid.js"></script>
     </body>
