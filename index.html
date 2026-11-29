@@ -44,12 +44,9 @@ body{background:#120414;color:#fff;font-family:-apple-system,"PingFang SC","Micr
 .sim-box.diff{background:rgba(255,170,60,.08);border:1px solid rgba(255,170,60,.25);color:#ffd9a8}
 .sim-box.diff h4{color:#ffc16b}
 /* ---------- 结果页：栅格自适应（手机单列 / 桌面双列）---------- */
-.hero-row{display:grid;grid-template-columns:40% 1fr;grid-template-areas:"portrait radar" "quote analysis" "quote anec";gap:18px;align-items:start;margin-bottom:22px}
-.ga-portrait{grid-area:portrait}
-.ga-quote{grid-area:quote}
-.ga-radar{grid-area:radar}
-.ga-analysis{grid-area:analysis}
-.ga-anec{grid-area:anec}
+.hero-row{display:flex;gap:18px;align-items:flex-start;margin-bottom:22px}
+.hero-left{flex:0 0 40%;min-width:0;display:flex;flex-direction:column;gap:14px}
+.hero-right{flex:1;min-width:0;display:flex;flex-direction:column;gap:14px}
 .portrait-card{background:#fff;padding:8px 8px 26px;border-radius:6px;box-shadow:0 8px 22px rgba(0,0,0,.5);position:relative;transform:rotate(-1.5deg)}
 .portrait-card img{width:100%;display:block;border-radius:3px;aspect-ratio:3/4;object-fit:cover;object-position:center 22%;background:#241a2e}
 .portrait-fallback{display:none;width:100%;aspect-ratio:3/4;align-items:center;justify-content:center;background:linear-gradient(160deg,#2a1b38,#1a1024);border-radius:3px;color:#ff69b4;font-size:clamp(15px,.8vw+10px,22px);letter-spacing:2px;text-align:center;padding:8px;line-height:1.6}
@@ -70,14 +67,17 @@ body{background:#120414;color:#fff;font-family:-apple-system,"PingFang SC","Micr
 @media (min-width:820px){
   .page{max-width:1180px;margin:0 auto;padding:40px 36px}
   .hero-row{gap:26px}
+  .hero-left{position:sticky;top:24px}
   .question-title{font-size:clamp(20px,1vw+12px,26px)}
   .option-card{font-size:clamp(15px,.5vw+11px,18px);padding:18px}
   .action-btn{font-size:17px;padding:18px}
   .tag{font-size:clamp(12px,.4vw+9px,15px)}
 }
 @media (max-width:760px){
-  .hero-row{grid-template-columns:1fr;grid-template-areas:"portrait" "radar" "analysis" "quote" "anec";gap:14px}
-  .ga-portrait{max-width:290px;width:100%;margin:0 auto}
+  .hero-row{flex-direction:column;gap:14px}
+  .hero-left{flex:0 0 auto;width:100%}
+  .hero-right{width:100%}
+  .portrait-card{max-width:290px;margin:0 auto;width:100%}
 }
 .tags{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:24px}
 .tag{background:rgba(255,255,255,.1);padding:6px 14px;border-radius:20px;font-size:13px}
@@ -138,21 +138,21 @@ body{background:#120414;color:#fff;font-family:-apple-system,"PingFang SC","Micr
             <div class="char-sub" id="charSub">DIMENSION PERSONA</div>
             <div class="char-info" id="charInfo"></div> 
             <div class="hero-row">
-                <div class="ga-portrait">
+                <div class="hero-left">
                     <div class="portrait-card">
                         <img id="charPortrait" alt="人物肖像" onerror="this.style.display='none';document.getElementById('portraitFallback').style.display='flex';">
                         <div class="portrait-fallback" id="portraitFallback"><span id="portraitName">—</span></div>
                     </div>
+                    <div class="quote-card" id="quoteBox"></div>
                 </div>
-                <div class="ga-quote quote-card" id="quoteBox"></div>
-                <div class="ga-radar">
+                <div class="hero-right">
                     <div class="chart-box"> 
                         <canvas id="radarChart"></canvas> 
                         <div class="chart-fallback" id="chartFallback">图表加载失败，请查看下方分数</div> 
                     </div> 
+                    <div class="analysis-box" id="descBox"></div>
+                    <div class="anec-box" id="anecBox"></div>
                 </div>
-                <div class="ga-analysis analysis-box" id="descBox"></div>
-                <div class="ga-anec anec-box" id="anecBox"></div>
             </div>
             <div class="works-box" id="worksBox"></div> 
             <div class="tags" id="tagBox"></div>
